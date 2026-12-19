@@ -239,12 +239,24 @@ def mostly_upper(text):
     return len(letters) > 3 and sum(c.isupper() for c in letters) > 0.6 * len(letters)
 
 
+# Place and group names kept capitalised when a title stored in capitals is put in sentence case
+PROPER_NOUNS = {"africa", "african", "america", "american", "arab", "asia", "asian", "austria", "britain", "british",
+                "california", "china", "chinese", "europe", "european", "germany", "german", "greece", "greek",
+                "hispanic", "korea", "korean", "mexican", "monica", "norway", "norwegian", "russia", "russian",
+                "santa", "turkey", "turkish", "zagreb"}
+
+
 def sentence_case(text):
     """'TRAFFIC LAW KNOWLEDGE IN THE USA' -> 'Traffic law knowledge in the USA' (titles stored in capitals)."""
     if not mostly_upper(text):
         return text
-    words = [w if re.sub(r"[^A-Za-z]", "", w).upper() in ACRONYMS else w.lower() for w in text.split()]
-    out = " ".join(words)
+    def case(w):
+        bare = re.sub(r"[^A-Za-z]", "", w)
+        if bare.upper() in ACRONYMS:
+            return w
+        return w.capitalize() if bare.lower() in PROPER_NOUNS else w.lower()
+    out = " ".join(case(w) for w in text.split())
+    out = re.sub(r"\bnew (zealand|york)\b", lambda m: "New " + m.group(1).capitalize(), out)
     return out[:1].upper() + out[1:]
 
 
@@ -338,6 +350,12 @@ def write_bib(included):
             fields.append(("doi", re.sub(r"^https?://(dx\.)?doi\.org/", "", d["doi"])))
         elif d.get("url", "").startswith("http"):
             fields.append(("url", d["url"]))
+        link = dict(fields).get("url") or (f"https://doi.org/{dict(fields)['doi']}" if "doi" in dict(fields) else "")
+        names = [re.sub(r"[{}]", "", a.split(",")[0]).strip() for a in fix_name_case(author).split(" and ")]
+        label = names[0] + (" et al." if len(names) > 2 or "others" in names else
+                            f" and {names[1]}" if len(names) == 2 else "")
+        d["table_source"] = (f"\\href{{{link}}}{{{tex_escape(label)} ({d['year']})}}" if link
+                             else f"{tex_escape(label)} ({d['year']})") + f": {tex_escape(sentence_case(d['title']).rstrip('. '))}"
         body = ",\n".join(f"  {k} = {{{latex_ascii(v)}}}" for k, v in fields)
         entries.append(f"@{kind}{{{d['key']},\n{body}\n}}")
     bib = "\n\n".join(entries)
@@ -436,6 +454,22 @@ def counts(identified, ta, final, other):
     values["NumPrimaryNotReported"] = sum(d["direction"] not in ("differences", "mixed", "mostly similar")
                                           for d in primary)
     values["NumIncNoAbstract"] = sum(not d.get("abstract", "").strip() for d in included)
+    # The same counts without the sources judged on their title alone, to show how much these depend on them
+    with_abs = [d for d in primary if d.get("abstract", "").strip()]
+    values["NumPrimaryWithAbstract"] = len(with_abs)
+    values["NumPrimaryWithAbstractDifferences"] = sum(d["direction"] == "differences" for d in with_abs)
+    values["NumPrimaryWithAbstractMixed"] = sum(d["direction"] == "mixed" for d in with_abs)
+    values["NumPrimaryWithAbstractSimilar"] = sum(d["direction"] == "mostly similar" for d in with_abs)
+    values["NumPrimaryCompared"] = sum(d["direction"] in ("differences", "mixed", "mostly similar") for d in primary)
+    values["NumPrimaryWithAbstractCompared"] = sum(d["direction"] in ("differences", "mixed", "mostly similar")
+                                                   for d in with_abs)
+    values["NumPrimaryTitleOnlyCompared"] = sum(d["direction"] in ("differences", "mixed", "mostly similar")
+                                                for d in primary if not d.get("abstract", "").strip())
+    no_abs = [d for d in included if not d.get("abstract", "").strip()]
+    values["NumNoAbstractMethodNotStated"] = sum(not d["method"].strip() for d in no_abs)
+    values["NumNationalityWithAbstract"] = sum("nationality" in split(d["culture_construct"]) for d in included
+                                               if d.get("abstract", "").strip())
+    values["NumIncWithAbstract"] = len(included) - len(no_abs)
     # Study sets behind the two AV claims; their directions are counted and the sources are logged
     def multi_country(d):
         n = d["n_countries"].strip()
@@ -653,13 +687,14 @@ def table_included(included):
             where = (f"{n} country" if n == "1" else f"{n} countries") if n else "--"
         users = ", ".join("AV interaction" if u == "AV-interaction" else u for u in split(d["road_user"]))
         flag = "$^{\\dagger}$" if d["needs_full_text_check"] == "yes" else ""
-        rows.append(f"\\citet{{{d['key']}}}{flag} & {tex_escape(where)} & {users} & {tex_escape(d['method']).replace('/', '/\\allowbreak ')} & "
+        rows.append(f"{d['table_source']}{flag} & {tex_escape(where)} & {users} & {tex_escape(d['method']).replace('/', '/\\allowbreak ')} & "
                     f"{tex_escape(d['key_finding'])} \\\\")
     write_table("tab_included",
-                "\\begin{longtable}{@{}>{\\raggedright\\arraybackslash}p{0.15\\textwidth}"
-                ">{\\raggedright\\arraybackslash}p{0.13\\textwidth}>{\\raggedright\\arraybackslash}p{0.11\\textwidth}"
-                ">{\\raggedright\\arraybackslash}p{0.1\\textwidth}>{\\raggedright\\arraybackslash}p{0.40\\textwidth}@{}}\n"
-                "\\caption{Included sources, ordered by year. $^{\\dagger}$Full text still to be checked.}"
+                "\\begin{longtable}{@{}>{\\raggedright\\arraybackslash}p{0.27\\textwidth}"
+                ">{\\raggedright\\arraybackslash}p{0.11\\textwidth}>{\\raggedright\\arraybackslash}p{0.09\\textwidth}"
+                ">{\\raggedright\\arraybackslash}p{0.09\\textwidth}>{\\raggedright\\arraybackslash}p{0.33\\textwidth}@{}}\n"
+                "\\caption{Included sources, ordered by year. Each source links to its DOI or web address. "
+                "$^{\\dagger}$Full text still to be checked.}"
                 "\\label{tab:included}\\\\\n\\toprule\nSource & Countries & Road users & Method & Main finding \\\\\n"
                 "\\midrule\n\\endfirsthead\n\\toprule\nSource & Countries & Road users & Method & Main finding \\\\\n"
                 "\\midrule\n\\endhead\n\\bottomrule\n\\endfoot\n" + "\n".join(rows) + "\n\\end{longtable}\n")
