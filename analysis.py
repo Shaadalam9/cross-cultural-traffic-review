@@ -85,6 +85,7 @@ REGION.update({"Puerto Rico": "Latin America", "Vanuatu": "Oceania", "Gambia": "
 
 plt.rcParams.update({"font.size": 8, "axes.spines.top": False, "axes.spines.right": False})
 COL_W = 3.5  # inches, one column of the double-column layout
+TEXT_W = 7.2  # inches, the full text width
 
 
 # ---------------------------------------------------------------- loading
@@ -106,6 +107,8 @@ SEARCHES = [
     ("scopus", "records_scopus.csv", "screening_title_abstract_scopus.csv", "scopus_search_*.json"),
     ("wos", "records_wos.csv", "screening_title_abstract_wos.csv", "wos_search_*.json"),
     ("supplement", "records_supplement.csv", "screening_title_abstract_supplement.csv", "openalex_supplement_*.json"),
+    ("ieee", "records_ieee.csv", "screening_title_abstract_ieee.csv", "ieee_search_*.json"),
+    ("acm", "records_acm.csv", "screening_title_abstract_acm.csv", "acm_search_*.json"),
 ]
 
 
@@ -185,8 +188,8 @@ def split_author(authors):
     parts = name.split()
     while len(parts) > 1 and parts[-1].strip(",.").lower() in {"jr", "sr", "ii", "iii"}:
         parts = parts[:-1]
-    if len(parts) == 2 and re.fullmatch(r"(?:[A-Z]\.?){1,3}", parts[1]):  # 'Kolade A.A.': surname, initials
-        return parts[0], parts[1], etal
+    if len(parts) >= 2 and re.fullmatch(r"(?:[A-Z]\.-?){1,4}", parts[-1]):  # 'Huang Y.-H.', 'Van den Berghe W.'
+        return " ".join(parts[:-1]), parts[-1], etal
     if len(parts) == 1:
         return parts[0], "", etal
     i = len(parts) - 1
@@ -227,7 +230,8 @@ def latex_ascii(text):
 
 
 ACRONYMS = {"UK", "USA", "US", "EU", "AV", "AVS", "ADAS", "HMI", "EHMI", "DBQ", "VR", "GPS", "ITS", "WHO", "SARTRE",
-            "ESRA", "DUI", "BAC", "II", "III", "IV", "TSC", "UAE", "GCC", "OECD", "TRB", "IATSS", "SAE"}
+            "ESRA", "DUI", "BAC", "II", "III", "IV", "TSC", "UAE", "GCC", "OECD", "TRB", "IATSS", "SAE",
+            "IEEE", "ACM", "ICCASSICE"}
 
 
 def mostly_upper(text):
@@ -289,12 +293,16 @@ def write_bib(included):
     crossref = {r["n"]: {k: html.unescape(v) for k, v in r.items()}
                 for r in read_csv(DATA / "crossref_metadata.csv")} \
         if (DATA / "crossref_metadata.csv").exists() else {}
+    corrections = {r["n"]: r["authors"] for r in read_csv(DATA / "author_corrections.csv")} \
+        if (DATA / "author_corrections.csv").exists() else {}
     entries = []
     with_doi = 0
     for d in sorted(included, key=lambda r: r["key"]):
         cr = crossref.get(d["n"], {})
         has_cr = cr.get("match") == "yes"
-        if has_cr and cr["authors"]:
+        if d["n"] in corrections:  # authors missing in Crossref and OpenAlex, taken from the source itself
+            author = corrections[d["n"]]
+        elif has_cr and cr["authors"]:
             author = cr["authors"]
         elif cr.get("oa_authors"):
             author = cr["oa_authors"]
@@ -308,7 +316,7 @@ def write_bib(included):
             kind, field = "misc", "howpublished"
             venue = f"Preprint, {cr.get('publisher') or venue}"
         elif cr_type in ("proceedings-article", "book-chapter") or re.search(
-                r"Conference|Symposium|Proceedings|Meeting|CHI", venue):
+                r"Conference|Symposium|Proceedings|Meeting|CHI|^\d{4} (IEEE|[A-Z]{3,})", venue):  # '2009 ICCAS-SICE' 
             kind, field = "inproceedings", "booktitle"
         elif cr_type == "journal-article" or (not cr_type and venue.strip() and not re.search(
                 r"Server|Repository|ORBi|AVESIS|arXiv|University|elib|^\d|^Spain$|Unknown", venue)):
@@ -382,6 +390,8 @@ def counts(identified, ta, final, other):
         "NumRecordsScopus": identified["scopus"][0],
         "NumRecordsWos": identified["wos"][0],
         "NumRecordsSupplement": identified["supplement"][0],
+        "NumRecordsIeee": identified["ieee"][0],
+        "NumRecordsAcm": identified["acm"][0],
         "NumRecordsIdentified": sum(v[0] for v in identified.values()) + len(other),
         "NumDuplicatesRemoved": sum(v[0] - v[1] for v in identified.values()),
         "NumOtherSources": len(other),
@@ -426,6 +436,29 @@ def counts(identified, ta, final, other):
     values["NumPrimaryNotReported"] = sum(d["direction"] not in ("differences", "mixed", "mostly similar")
                                           for d in primary)
     values["NumIncNoAbstract"] = sum(not d.get("abstract", "").strip() for d in included)
+    # Study sets behind the two AV claims; their directions are counted and the sources are logged
+    def multi_country(d):
+        n = d["n_countries"].strip()
+        return (n.isdigit() and int(n) >= 2) or len(split(d["countries"])) >= 2
+    users = lambda d: set(split(d["road_user"]))
+    # eHMI studies: AVs communicating with pedestrians or cyclists (not studies of drivers alone)
+    ehmi = [d for d in included if multi_country(d) and "AV-interaction" in users(d)
+            and users(d) - {"AV-interaction"} != {"driver"}
+            and (re.search(r"eHMI|external|interface|communicat|display|graphic|smart pole",
+                           d.get("title", "") + " " + d["outcome"], re.I)
+                 or re.search(r"eHMI|external", d["key_finding"], re.I))]
+    transfer = [d for d in included if multi_country(d)
+                and d["method"] in ("modelling", "naturalistic data", "simulator/VR", "observation/video", "mixed")
+                and re.search(r"\b(model|models|policy|policies)\b.*\b(transfer|generali[sz]|calibrat|recalibrat|"
+                              r"fitted|reproduced)|\b(transfer|calibrat)\w*\b.*\bmodel", d["key_finding"], re.I)]
+    for name, group in (("Ehmi", ehmi), ("ModelTransfer", transfer)):
+        values[f"Num{name}Studies"] = len(group)
+        for label, direction in (("Similar", "mostly similar"), ("Mixed", "mixed"), ("Differences", "differences")):
+            values[f"Num{name}{label}"] = sum(d["direction"] == direction for d in group)
+        values[f"Num{name}NotReported"] = sum(d["direction"] not in ("differences", "mixed", "mostly similar")
+                                              for d in group)
+        values[f"Num{name}Reported"] = values[f"Num{name}Studies"] - values[f"Num{name}NotReported"]
+        log.info("%s studies comparing countries (record IDs): %s", name, sorted(d["n"] for d in group))
     for m in METHODS:
         values[macro_name("NumMethod", m)] = sum(d["method"] == m for d in included)
     for u in ROAD_USERS:
@@ -502,13 +535,16 @@ def mortality(countries):
     cov = sum((a - mx) * (b - my) for a, b in zip(rx, ry))
     rho = cov / (sum((a - mx) ** 2 for a in rx) * sum((b - my) ** 2 for b in ry)) ** 0.5
     values["RhoEffortMortality"] = f"{rho:.2f}".replace("-", "$-$")
+    # two-sided p from the large-sample normal approximation of Spearman's rho, z = rho * sqrt(n - 1)
+    p_value = 2 * (1 - statistics.NormalDist().cdf(abs(rho) * (len(names) - 1) ** 0.5))
+    values["PEffortMortality"] = "p < .001" if p_value < 0.001 else f"p = {p_value:.3f}".replace("0.", ".", 1)
     values["NumWhoCountriesUnstudied"] = sum(e == 0 for e in effort)
     high = [c for c in names if who[c] >= 20]
     values["NumHighMortality"] = len(high)
     values["NumHighMortalityUnstudied"] = sum(countries.get(c, 0) == 0 for c in high)
     missing = sorted(c for c in countries if c not in who)
-    log.info("Spearman correlation, sources per country vs road death rate (%d WHO countries): %.2f; "
-             "countries studied but without a WHO estimate: %s", len(who), rho, missing)
+    log.info("Spearman correlation, sources per country vs road death rate (%d WHO countries): %.2f, %s; "
+             "countries studied but without a WHO estimate: %s", len(who), rho, values["PEffortMortality"], missing)
     return values
 
 
@@ -551,7 +587,9 @@ def write_table(name, text):
 
 
 def table_exclusions(excl_reason):
-    rows = "\n".join(f"{tex_escape(r[0].upper() + r[1:])} & {n} \\\\" for r, n in excl_reason.most_common())
+    label = {"duplicate/supplement": "further report of an included study"}
+    rows = "\n".join(f"{tex_escape(label.get(r, r)[0].upper() + label.get(r, r)[1:])} & {n} \\\\"
+                     for r, n in excl_reason.most_common())
     write_table("tab_exclusions", "\\begin{tabular}{@{}lr@{}}\n\\toprule\nReason & Sources \\\\\n\\midrule\n"
                 f"{rows}\n\\midrule\nTotal & {sum(excl_reason.values())} \\\\\n\\bottomrule\n\\end{{tabular}}\n")
 
@@ -611,7 +649,8 @@ def table_included(included):
         elif cs:
             where = ", ".join(cs)
         else:
-            where = f"{d['n_countries']} countries" if d["n_countries"].strip() else "--"
+            n = d["n_countries"].strip()
+            where = (f"{n} country" if n == "1" else f"{n} countries") if n else "--"
         users = ", ".join("AV interaction" if u == "AV-interaction" else u for u in split(d["road_user"]))
         flag = "$^{\\dagger}$" if d["needs_full_text_check"] == "yes" else ""
         rows.append(f"\\citet{{{d['key']}}}{flag} & {tex_escape(where)} & {users} & {tex_escape(d['method']).replace('/', '/\\allowbreak ')} & "
@@ -690,16 +729,20 @@ def barh_labelled(ax, labels, values, colour):
 
 
 def figure_geography(countries, region_studies):
-    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(COL_W, 5.0), gridspec_kw={"height_ratios": [2, 1]})
-    top = countries.most_common(20)[::-1]
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(TEXT_W, 2.9), gridspec_kw={"width_ratios": [1, 1]})
+    top = countries.most_common(15)[::-1]
     barh_labelled(ax1, [c for c, _ in top], [n for _, n in top], PALETTE[0])
     ax1.set_xlabel("Included sources")
-    ax1.set_title("(a) Most studied countries", loc="left", fontsize=8, x=-0.62)
+    ax1.set_title("(a) Most studied countries", loc="left", fontsize=8, x=-0.25)
     regions = sorted(region_studies.items(), key=lambda kv: kv[1])
     barh_labelled(ax2, [r for r, _ in regions], [n for _, n in regions], PALETTE[1])
     ax2.set_xlabel("Included sources")
     ax2.set_title("(b) World regions (sources with a country there)", loc="left", fontsize=8, x=-0.62)
-    log.info("Included sources per country (top 20): %s", dict(top[::-1]))
+    for ax in (ax1, ax2):
+        ax.tick_params(axis="y", labelsize=7)
+        ax.tick_params(axis="x", labelsize=7)
+    fig.subplots_adjust(wspace=0.55)
+    log.info("Included sources per country (top 15): %s", dict(top[::-1]))
     log.info("Included sources per world region: %s", dict(regions[::-1]))
     save(fig, "geography")
 

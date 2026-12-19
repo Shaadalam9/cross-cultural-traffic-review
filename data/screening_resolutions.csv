@@ -223,3 +223,34 @@ A936,INCLUDE,included on title alone,yes,No abstract; included on title alone
 A1026,INCLUDE,included on title alone,yes,No abstract; included on title alone
 A1151,INCLUDE,included on title alone,yes,No abstract; included on title alone
 A1322,INCLUDE,included on title alone,yes,No abstract; included on title alone
+S11,EXCLUDE,no cultural comparison,no,"Single-country (US) TPB survey; measures perceived norms, values and social capital but no explicit culture construct or group comparison"
+S36,EXCLUDE,off topic,no,Compares values and attitudes towards sustainable commuting modes across six European countries; travel mode choice rather than road user behaviour
+S57,EXCLUDE,no cultural comparison,yes,"Title says cross-cultural, but abstract reports only a Malaysian DBQ sample of ageing drivers with no comparison group or culture measure"
+S59,INCLUDE,,yes,"US state-level regional culture typologies linked to highway safety; outcome is accident data rather than behaviour, so crash-statistics exclusion was considered"
+S64,INCLUDE,,yes,Single-country (Indonesia) helmet observation and interviews framed by cultural definitions of helmet use; culture construct not formally measured
+S68,EXCLUDE,off topic,no,"Compares the policy rationale of speed camera systems (Sweden vs Victoria, Australia), not road user behaviour or attitudes"
+S102,INCLUDE,,yes,"Very short research recap; attributes desired signal intensity differences to driver cultural differences across North America, Europe and Japan"
+S111,INCLUDE,,no,Conceptual paper arguing for intercultural adaptability in in-vehicle ITS design to limit behavioural adaptation
+S114,INCLUDE,,yes,"Driver survey in Bahrain, Qatar and UAE; abstract does not report between-country comparison"
+E5,EXCLUDE,"proceedings volume or book, not a single study",no,A whole book on culture and technology design that mentions robotaxis in Egypt only as an example; not a single traffic study.
+E17,EXCLUDE,AV ethics preferences only,no,"Compares how AV ethical issues (trolley problem, liability, privacy) are seen across regions but measures no road user behaviour or interaction."
+E89,EXCLUDE,off topic,no,"Survey finds nationality differences, but about Arctic navigation and positioning services, not road user behaviour."
+M14,EXCLUDE,off topic,no,"Links cultural dimensions to the market prevalence of anthropomorphic in-vehicle assistants, but measures no user behaviour, attitude or interaction."
+E2,EXCLUDE,no cultural comparison,no,Conceptual paper on AV-VRU interaction challenges with no mention of culture or cross-country comparison in the abstract.
+E18,EXCLUDE,off topic,no,"Proposes a big-data ethics framework with a cultural context module for AV decision-making, not a study of road user behaviour or interaction."
+E26,EXCLUDE,no cultural comparison,no,Survey of public perception of V2X technology and data sharing with no cross-country or cultural comparison; culture only named as future research.
+E34,INCLUDE,,yes,"Pedestrian-pedestrian interaction model that explicitly tests the hypothesis that cultural norms (a biased belief about passing side) contribute to the sidewalk salsa, so it is a modelling study of a cultural construct."
+E46,EXCLUDE,no cultural comparison,no,"Agent-based model of drivers choosing child restraints; ""cultural algorithm"" is a computational technique, not a cultural construct or comparison."
+E50,INCLUDE,,yes,"Single-country survey that explicitly measures a regional cultural norm construct within an extended TPB, which meets the cultural construct criterion though the construct is narrow."
+E58,EXCLUDE,off topic,no,"Concept for adapting automated driving systems to country-specific legal and cultural requirements via fine-tuning; it is an engineering framework, not about road user behaviour or AV-road user interaction."
+M83,EXCLUDE,off topic,no,"Compares Singapore and US perception of urban street images (safe, lively etc.) for urban planning, not road user behaviour."
+M171,EXCLUDE,"proceedings volume or book, not a single study",no,"Workshop description on personal data legislation; off topic as well, coded as workshop summary."
+E7,INCLUDE,,yes,"Literature review explicitly on culture-related issues for ADAS/HMI design for Chinese drivers, so kept as a conceptual/review paper on culture and in-vehicle systems despite a single-country focus."
+E19,INCLUDE,,yes,"Pedestrian walking-comfort perception surveyed in India and Germany is a cross-country comparison of pedestrian perception, though its focus is walkability on hills."
+E23,EXCLUDE,no cultural comparison,no,"Agent-based model of driver child-restraint use where ""culture"" is a computational cultural algorithm, not a cultural comparison of road users."
+E39,EXCLUDE,off topic,no,"Compares walkability indicators of two cities from open data, which is built environment rather than road user behaviour."
+E4,EXCLUDE,off topic,no,Evaluates an expert index of traffic safety culture-building projects with SEM; no road user behaviour or attitudes and no comparison of cultural groups
+E16,EXCLUDE,crash statistics only,no,"Compares safety culture across 28 EU countries but classifies it only from rail and road accident severity statistics and national indices, with no road user behaviour measured."
+E32,EXCLUDE,no cultural comparison,no,"Uses social value orientation in driving-policy simulation, which is not a cultural construct and involves no comparison of countries or groups."
+E88,EXCLUDE,off topic,no,"Data from five countries on mobile phone use in social settings including driving, but the focus is phone etiquette in general rather than road user behaviour."
+M1,EXCLUDE,off topic,no,"Compares in-vehicle agents from Chinese and Western brands, but it evaluates system repair behaviour rather than road user behaviour or user responses, so excluded as off topic."

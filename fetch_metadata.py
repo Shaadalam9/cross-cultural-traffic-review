@@ -8,12 +8,14 @@ landing-page link are taken from OpenAlex (columns oa_authors and url).
 analysis.py reads that file to write the bibliography.
 
 Run:  python fetch_metadata.py
+      python fetch_metadata.py --new-only   (only sources not yet in the cache; skips retrying OpenAlex for cached rows)
 """
 
 import csv
 import difflib
 import json
 import re
+import sys
 import time
 import urllib.error
 import urllib.parse
@@ -38,7 +40,9 @@ SETS = [("records_consensus.csv", "screening_title_abstract.csv"),
         ("records_chasing.csv", "screening_title_abstract_chasing.csv"),
         ("records_scopus.csv", "screening_title_abstract_scopus.csv"),
         ("records_wos.csv", "screening_title_abstract_wos.csv"),
-        ("records_supplement.csv", "screening_title_abstract_supplement.csv")]
+        ("records_supplement.csv", "screening_title_abstract_supplement.csv"),
+        ("records_ieee.csv", "screening_title_abstract_ieee.csv"),
+        ("records_acm.csv", "screening_title_abstract_acm.csv")]
 
 
 def included_sources():
@@ -180,7 +184,7 @@ def main():
             save(rows, cache)
         if src["n"] in cache:
             row = cache[src["n"]]
-            if needs_openalex(row) and not row.get("oa_authors"):
+            if needs_openalex(row) and not row.get("oa_authors") and "--new-only" not in sys.argv:
                 try:
                     url, row["oa_authors"] = openalex_lookup(src["title"])
                     if row["match"] != "yes":

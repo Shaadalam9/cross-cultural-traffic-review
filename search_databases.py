@@ -1,6 +1,6 @@
-"""Scopus and Web of Science searches with the review's Boolean string.
+"""Scopus, Web of Science, IEEE Xplore and ACM Digital Library searches with the review's Boolean string.
 
-Both databases need a subscription, so there are two ways to get the records:
+Scopus and Web of Science need a subscription, so there are two ways to get their records:
 
 1. API (needs a key in the environment; never stored in this repository)
      SCOPUS_API_KEY=... python3 search_databases.py api scopus
@@ -15,15 +15,22 @@ Both databases need a subscription, so there are two ways to get the records:
      python3 search_databases.py import wos data/search_exports/wos_1.txt data/search_exports/wos_2.txt
          Web of Science Core Collection: run the query printed by `query wos` in Advanced search,
          Export → Tab delimited file, "Full record" (at most 1,000 records per file, so give all files).
+     python3 search_databases.py import ieee data/search_exports/ieee_export.csv
+         IEEE Xplore: paste the query printed by `query ieee` in Command Search (it searches all metadata),
+         Export → Search Results → CSV.
+     python3 search_databases.py import acm data/search_exports/acm_export.bib
+         ACM Digital Library (The ACM Guide to Computing Literature): paste the query printed by `query acm`
+         in the search box, select all results on each page (50 per page), Export Citations → BibTeX;
+         give all files.
 
-     python3 search_databases.py query scopus|wos     prints the query string
+     python3 search_databases.py query scopus|wos|ieee|acm     prints the query string
 
 Abstracts missing from the API results (the Scopus STANDARD view and the WoS Starter API give none) are taken
 from OpenAlex by DOI.
 
 Outputs
   data/search_exports/<db>_search_<date>.json   all records found, in a common format
-  data/records_<db>.csv                         records not already in an earlier set (prefix S or W)
+  data/records_<db>.csv                         records not already in an earlier set (prefix S, W, E or M)
 """
 
 import csv
@@ -48,11 +55,14 @@ HEADERS = {"User-Agent": "scoping-review-search/1.0 (python urllib)", "Accept": 
 QUERIES = {
     "scopus": f"TITLE-ABS-KEY{CULTURE} AND TITLE-ABS-KEY{USERS} AND TITLE-ABS-KEY{ROAD}",
     "wos": f"TS={CULTURE} AND TS={USERS} AND TS={ROAD}",
+    "ieee": f"{CULTURE} AND {USERS} AND {ROAD}",
+    "acm": " AND ".join(f"(Title:{t} OR Abstract:{t} OR Keyword:{t})" for t in (CULTURE, USERS, ROAD)),
 }
-PREFIX = {"scopus": "S", "wos": "W"}
+PREFIX = {"scopus": "S", "wos": "W", "ieee": "E", "acm": "M"}
 # Earlier sets, in the order they were searched; a record already in one of them is a duplicate
 EARLIER = ["records_consensus.csv", "records_other_sources.csv", "records_openalex.csv", "records_chasing.csv",
-           "records_wos.csv", "records_scopus.csv"]
+           "records_wos.csv", "records_supplement.csv", "records_scopus.csv", "records_ieee.csv",
+           "records_acm.csv"]
 LANG = {"english": "en", "eng": "en"}
 
 
@@ -132,7 +142,8 @@ def read_scopus_csv(paths):
     records = []
     for path in paths:
         for r in csv.DictReader(open(path, encoding="utf-8-sig")):
-            authors = [a for a in re.split(r";\s*", r.get("Authors", "")) if a]
+            names = r.get("Authors", "")  # 'Surname I.; ...' or, in newer exports, 'Surname I., Surname I.'
+            authors = [a for a in re.split(r";\s*" if ";" in names else r"(?<=\.),\s*", names) if a]
             records.append({"title": r.get("Title", ""), "authors": (authors[0] if authors else "")
                             + (" et al." if len(authors) > 1 else ""),
                             "year": r.get("Year", ""), "venue": r.get("Source title", ""), "doi": r.get("DOI", ""),
@@ -154,6 +165,60 @@ def read_wos_txt(paths):
                             "abstract": r.get("AB", ""), "type": r.get("DT", ""), "language": r.get("LA", ""),
                             "url": f"https://www.webofscience.com/wos/woscc/full-record/{r.get('UT', '')}"})
     return records
+
+
+def first_author(authors):
+    return (authors[0] if authors else "") + (" et al." if len(authors) > 1 else "")
+
+
+def read_ieee_csv(paths):
+    records = []
+    for path in paths:
+        for r in csv.DictReader(open(path, encoding="utf-8-sig")):
+            records.append({"title": r.get("Document Title", ""),
+                            "authors": first_author([a for a in re.split(r";\s*", r.get("Authors", "")) if a]),
+                            "year": r.get("Publication Year", ""), "venue": r.get("Publication Title", ""),
+                            "doi": r.get("DOI", ""), "abstract": r.get("Abstract", ""),
+                            "type": r.get("Document Identifier", ""), "language": "en",
+                            "url": r.get("PDF Link", "") or (f"https://doi.org/{r['DOI']}" if r.get("DOI") else "")})
+    return records
+
+
+def bibtex_entries(text):
+    """Split a BibTeX file into (type, {field: value}) pairs; values keep their inner braces stripped."""
+    for m in re.finditer(r"@(\w+)\s*\{", text):
+        i, depth = m.end(), 1
+        while i < len(text) and depth:
+            depth += {"{": 1, "}": -1}.get(text[i], 0)
+            i += 1
+        body, fields = text[m.end():i - 1], {}
+        for f in re.finditer(r"(\w+)\s*=\s*", body):
+            j = f.end()
+            if j < len(body) and body[j] == "{":
+                k, d = j + 1, 1
+                while k < len(body) and d:
+                    d += {"{": 1, "}": -1}.get(body[k], 0)
+                    k += 1
+                value = body[j + 1:k - 1]
+            else:
+                value = re.match(r'"([^"]*)"|([^,\n]*)', body[j:]).group(0).strip('"')
+            fields.setdefault(f.group(1).lower(), re.sub(r"\s+", " ", value.replace("{", "").replace("}", "")).strip())
+        yield m.group(1).lower(), fields
+
+
+def read_acm_bib(paths):
+    records = []
+    for path in paths:
+        for kind, f in bibtex_entries(open(path, encoding="utf-8-sig").read()):
+            records.append({"title": f.get("title", ""),
+                            "authors": first_author([a for a in re.split(r"\s+and\s+", f.get("author", "")) if a]),
+                            "year": f.get("year", ""), "venue": f.get("booktitle") or f.get("journal", ""),
+                            "doi": f.get("doi", ""), "abstract": f.get("abstract", ""), "type": kind,
+                            "language": "en", "url": f.get("url", "")})
+    return records
+
+
+READERS = {"scopus": read_scopus_csv, "wos": read_wos_txt, "ieee": read_ieee_csv, "acm": read_acm_bib}
 
 
 # ---------------------------------------------------------------- common
@@ -196,6 +261,11 @@ def save(db, records, source):
     for r in records:
         r["doi"] = r["doi"].strip().lower().replace("https://doi.org/", "")
         r["language"] = LANG.get(r["language"].strip().lower(), r["language"].strip().lower())
+    # the same record exported twice (result pages that shifted between exports) counts once
+    unique = {}
+    for r in records:
+        unique.setdefault(r["doi"] or id(r), r)
+    records = list(unique.values())
     add_openalex_abstracts(records)
     (EXPORTS / f"{db}_search_{today}.json").write_text(
         json.dumps({"query": QUERIES[db], "date": today, "source": source, "results": records}), encoding="utf-8")
@@ -224,11 +294,11 @@ def main():
         sys.exit(__doc__)
     if mode == "query":
         print(QUERIES[db])
-    elif mode == "api":
+    elif mode == "api" and db in ("scopus", "wos"):
         print(f"{db} query: {QUERIES[db]}")
         save(db, api_scopus() if db == "scopus" else api_wos(), "api")
     elif mode == "import" and files:
-        save(db, read_scopus_csv(files) if db == "scopus" else read_wos_txt(files), "export: " + ", ".join(
+        save(db, READERS[db](files), "export: " + ", ".join(
             Path(f).name for f in files))
     else:
         sys.exit(__doc__)

@@ -1,0 +1,123 @@
+n,decision,reason,road_user,method,countries,culture_construct
+S1,INCLUDE,,driver,review,,traffic safety culture;conceptual
+S2,EXCLUDE,"proceedings volume or book, not a single study",,,,
+S3,EXCLUDE,AV acceptance only,,,,
+S4,EXCLUDE,off topic,,,,
+S5,EXCLUDE,AV acceptance only,,,,
+S6,EXCLUDE,"proceedings volume or book, not a single study",,,,
+S7,EXCLUDE,no cultural comparison,,,,
+S8,EXCLUDE,off topic,,,,
+S9,EXCLUDE,crash statistics only,,,,
+S10,EXCLUDE,not English,,,,
+S11,MAYBE,no cultural comparison,,,,
+S12,INCLUDE,,driver;cyclist,survey,China;USA;UK;Belgium;Austria;Sweden;Greece;France;Nigeria;Argentina,nationality;values/norms
+S13,EXCLUDE,off topic,,,,
+S14,EXCLUDE,off topic,,,,
+S15,EXCLUDE,off topic,,,,
+S16,EXCLUDE,"proceedings volume or book, not a single study",,,,
+S17,INCLUDE,,driver,survey,USA,traffic safety culture;values/norms
+S18,EXCLUDE,off topic,,,,
+S19,EXCLUDE,"proceedings volume or book, not a single study",,,,
+S20,INCLUDE,,driver,modelling,China;USA;Germany;Japan,nationality
+S21,EXCLUDE,off topic,,,,
+S22,EXCLUDE,off topic,,,,
+S23,EXCLUDE,off topic,,,,
+S24,EXCLUDE,off topic,,,,
+S25,EXCLUDE,off topic,,,,
+S26,INCLUDE,,driver,survey,Iraq,traffic safety culture
+S27,EXCLUDE,"proceedings volume or book, not a single study",,,,
+S28,EXCLUDE,AV acceptance only,,,,
+S29,INCLUDE,,cyclist,survey,Israel;Croatia;Germany,nationality
+S30,EXCLUDE,off topic,,,,
+S31,EXCLUDE,off topic,,,,
+S32,EXCLUDE,"proceedings volume or book, not a single study",,,,
+S33,EXCLUDE,"proceedings volume or book, not a single study",,,,
+S34,EXCLUDE,"proceedings volume or book, not a single study",,,,
+S35,EXCLUDE,"proceedings volume or book, not a single study",,,,
+S36,MAYBE,off topic,,,,
+S37,EXCLUDE,not English,,,,
+S38,EXCLUDE,off topic,,,,
+S39,EXCLUDE,not English,,,,
+S40,EXCLUDE,not English,,,,
+S41,INCLUDE,,driver,modelling,USA,traffic safety culture;values/norms
+S42,EXCLUDE,off topic,,,,
+S43,EXCLUDE,off topic,,,,
+S44,EXCLUDE,off topic,,,,
+S45,INCLUDE,,pedestrian,survey,India;Germany,nationality
+S46,EXCLUDE,not empirical (essay),,,,
+S47,EXCLUDE,off topic,,,,
+S48,EXCLUDE,no cultural comparison,,,,
+S49,EXCLUDE,not English,,,,
+S50,EXCLUDE,off topic,,,,
+S51,EXCLUDE,not English,,,,
+S52,EXCLUDE,not English,,,,
+S53,EXCLUDE,AV acceptance only,,,,
+S54,INCLUDE,,driver,survey,Canada;Spain,nationality
+S55,EXCLUDE,"proceedings volume or book, not a single study",,,,
+S56,EXCLUDE,no cultural comparison,,,,
+S57,MAYBE,no cultural comparison,,,,
+S58,EXCLUDE,no cultural comparison,,,,
+S59,MAYBE,,driver,modelling,USA,within-country groups;values/norms
+S60,EXCLUDE,off topic,,,,
+S61,EXCLUDE,no cultural comparison,,,,
+S62,EXCLUDE,no cultural comparison,,,,
+S63,EXCLUDE,off topic,,,,
+S64,MAYBE,,motorcyclist,mixed,Indonesia,values/norms
+S65,INCLUDE,,driver,survey,Finland;Ireland,nationality
+S66,EXCLUDE,not English,,,,
+S67,EXCLUDE,off topic,,,,
+S68,MAYBE,off topic,,,,
+S69,EXCLUDE,not English,,,,
+S70,EXCLUDE,not English,,,,
+S71,EXCLUDE,crash statistics only,,,,
+S72,EXCLUDE,no cultural comparison,,,,
+S73,EXCLUDE,not English,,,,
+S74,EXCLUDE,"proceedings volume or book, not a single study",,,,
+S75,EXCLUDE,crash statistics only,,,,
+S76,EXCLUDE,no cultural comparison,,,,
+S77,EXCLUDE,no cultural comparison,,,,
+S78,EXCLUDE,not English,,,,
+S79,EXCLUDE,crash statistics only,,,,
+S80,EXCLUDE,no cultural comparison,,,,
+S81,EXCLUDE,off topic,,,,
+S82,EXCLUDE,no cultural comparison,,,,
+S83,INCLUDE,,driver,review,,conceptual;within-country groups
+S84,EXCLUDE,no cultural comparison,,,,
+S85,INCLUDE,,driver,survey,UK;Finland;Netherlands,nationality
+S86,EXCLUDE,no cultural comparison,,,,
+S87,EXCLUDE,crash statistics only,,,,
+S88,EXCLUDE,"proceedings volume or book, not a single study",,,,
+S89,EXCLUDE,off topic,,,,
+S90,INCLUDE,,driver,survey,Finland;Germany;Italy,nationality;within-country groups
+S91,EXCLUDE,no cultural comparison,,,,
+S92,INCLUDE,,driver,survey,UK;USA,nationality
+S93,EXCLUDE,off topic,,,,
+S94,EXCLUDE,not English,,,,
+S95,EXCLUDE,"proceedings volume or book, not a single study",,,,
+S96,EXCLUDE,not English,,,,
+S97,EXCLUDE,"proceedings volume or book, not a single study",,,,
+S98,EXCLUDE,"proceedings volume or book, not a single study",,,,
+S99,EXCLUDE,no cultural comparison,,,,
+S100,EXCLUDE,off topic,,,,
+S101,EXCLUDE,off topic,,,,
+S102,MAYBE,,driver,,Japan,nationality
+S103,EXCLUDE,no cultural comparison,,,,
+S104,EXCLUDE,"proceedings volume or book, not a single study",,,,
+S105,INCLUDE,,driver,,,nationality
+S106,INCLUDE,,driver,survey,Italy;Cyprus;Israel;Finland;Estonia;Sweden,values/norms;nationality
+S107,EXCLUDE,"proceedings volume or book, not a single study",,,,
+S108,EXCLUDE,crash statistics only,,,,
+S109,EXCLUDE,no cultural comparison,,,,
+S110,EXCLUDE,off topic,,,,
+S111,MAYBE,,driver,,,conceptual
+S112,EXCLUDE,off topic,,,,
+S113,EXCLUDE,no cultural comparison,,,,
+S114,MAYBE,,driver,survey,Bahrain;Qatar;UAE,nationality
+S115,EXCLUDE,off topic,,,,
+S116,EXCLUDE,off topic,,,,
+S117,EXCLUDE,crash statistics only,,,,
+S118,INCLUDE,,driver,survey,China;USA,nationality
+S119,INCLUDE,,driver;pedestrian,,Finland;USA,nationality
+S120,EXCLUDE,AV acceptance only,,,,
+S121,EXCLUDE,no cultural comparison,,,,
+S122,INCLUDE,,pedestrian,,Japan;Germany,nationality

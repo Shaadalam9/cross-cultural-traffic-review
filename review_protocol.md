@@ -42,16 +42,16 @@ Why this suits the PhD:
 
 ## Search
 
-- **Databases:** OpenAlex (main search) and Web of Science Core Collection, plus Consensus for a first pass and backward and forward citation chasing. A supplementary OpenAlex search with further terms for comparisons between countries and groups (international comparison, nationality, immigrant, ethnic and others) was added on 2026-12-19 after a check of the main string (decision Shadab, 2026-12-19). Scopus was searched (739 hits) but not exported, so it is not used (decision Shadab, 2026-12-19); IEEE Xplore and ACM DL were not searched.
-- **Search string (Scopus syntax, adapt per database):**
+- **Databases:** OpenAlex (main search) and Web of Science Core Collection, plus Consensus for a first pass and backward and forward citation chasing. A supplementary OpenAlex search with further terms for comparisons between countries and groups (international comparison, nationality, immigrant, ethnic and others) was added on 2026-12-19 after a check of the main string (decision Shadab, 2026-12-19). Scopus was searched with the same string (739 hits, exported on 2026-12-19; decision Shadab, 2026-12-19); IEEE Xplore (all metadata, 176 hits) and the ACM Digital Library (ACM Guide to Computing Literature; titles, abstracts and keywords, 236 records after removing records exported twice) were searched with the same string on 2026-12-19 (decision Shadab, 2026-12-19).
+- **Search string, as run in Scopus on 2026-12-19** (`python3 search_databases.py query scopus` prints it; the same three blocks were used in OpenAlex, Web of Science, IEEE Xplore and the ACM Digital Library, in each database's syntax; see `search_databases.py` and `search_openalex.py`):
 
 ```
-TITLE-ABS-KEY(
-  ("cross-cultur*" OR "cross-national" OR "cultur*" OR "multi-countr*" OR "between countries")
-  AND ("pedestrian*" OR "driver*" OR "cyclist*" OR "road user*" OR "traffic")
-  AND ("behavio*" OR "attitude*" OR "crossing" OR "violation*" OR "interaction" OR "eHMI" OR "automated vehicle*")
-)
+TITLE-ABS-KEY("cross-cultural" OR "cross-national" OR intercultural OR "between countries" OR "multi-country" OR "national culture" OR "traffic safety culture" OR "road safety culture" OR "traffic climate" OR "cultural differences" OR "cultural dimensions")
+AND TITLE-ABS-KEY(pedestrian OR pedestrians OR driver OR drivers OR cyclist OR cyclists OR motorcyclist OR motorcyclists OR "road user" OR "road users" OR "automated vehicle" OR "automated vehicles" OR "autonomous vehicle" OR "autonomous vehicles")
+AND TITLE-ABS-KEY(traffic OR road OR crossing OR driving OR "road safety")
 ```
+
+  The draft string first written here used truncation (`cultur*`, `driver*`, `behavio*`) and a behaviour block; it was replaced by the string above before the database searches were run, because OpenAlex, the main database, does not support truncation, and the same string was then used in every database so that the searches are comparable (2026-12-19).
 
 - Backward and forward citation chasing from the included papers.
 
