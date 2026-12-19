@@ -1,0 +1,188 @@
+n,decision,reason,road_user,method,countries,culture_construct
+A1,INCLUDE,,pedestrian;AV-interaction,survey,,nationality
+A2,INCLUDE,,pedestrian;cyclist;motorcyclist,survey,25 countries (ESRA),nationality
+A3,EXCLUDE,no cultural comparison,,,,
+A4,INCLUDE,,pedestrian;AV-interaction,online experiment,India;USA,nationality
+A5,EXCLUDE,no cultural comparison,,,,
+A6,EXCLUDE,no cultural comparison,,,,
+A7,EXCLUDE,AV acceptance only,,,,
+A8,INCLUDE,,driver;motorcyclist,modelling,12 European countries,nationality
+A9,MAYBE,societal-values framing but data appear to be accident data only (6 countries),,,,
+A10,EXCLUDE,off topic,,,,
+A11,INCLUDE,,driver,modelling,UAE,nationality;within-country groups
+A12,EXCLUDE,no cultural comparison,,,,
+A13,EXCLUDE,duplicate/supplement,,,,
+A14,EXCLUDE,off topic,,,,
+A15,EXCLUDE,off topic,,,,
+A16,MAYBE,no abstract; racial attitudes of drivers toward pedestrians of different race,,,,
+A17,INCLUDE,,driver,survey,Finland;Germany;Japan,nationality
+A18,EXCLUDE,off topic,,,,
+A19,EXCLUDE,no cultural comparison,,,,
+A20,EXCLUDE,crash statistics only,,,,
+A21,EXCLUDE,crash statistics only,,,,
+A22,EXCLUDE,no cultural comparison,,,,
+A23,EXCLUDE,no cultural comparison,,,,
+A24,EXCLUDE,off topic,,,,
+A25,EXCLUDE,crash statistics only,,,,
+A26,EXCLUDE,crash statistics only,,,,
+A27,INCLUDE,,driver,simulator/VR,USA,within-country groups
+A28,EXCLUDE,off topic,,,,
+A29,EXCLUDE,off topic,,,,
+A30,INCLUDE,,pedestrian,survey,Turkey,cultural dimensions
+A31,EXCLUDE,no cultural comparison,,,,
+A32,EXCLUDE,crash statistics only,,,,
+A33,EXCLUDE,not English,,,,
+A34,INCLUDE,,driver,survey,39 countries (ESRA3),nationality
+A35,EXCLUDE,no cultural comparison,,,,
+A36,EXCLUDE,off topic,,,,
+A37,EXCLUDE,off topic,,,,
+A38,EXCLUDE,off topic,,,,
+A39,EXCLUDE,off topic,,,,
+A40,EXCLUDE,no cultural comparison,,,,
+A41,EXCLUDE,off topic,,,,
+A42,EXCLUDE,AV acceptance only,,,,
+A43,EXCLUDE,no cultural comparison,,,,
+A44,EXCLUDE,AV acceptance only,,,,
+A45,EXCLUDE,off topic,,,,
+A46,EXCLUDE,no cultural comparison,,,,
+A47,EXCLUDE,off topic,,,,
+A48,INCLUDE,,driver,naturalistic data,Malaysia,within-country groups
+A49,EXCLUDE,off topic,,,,
+A50,EXCLUDE,off topic,,,,
+A51,EXCLUDE,crash statistics only,,,,
+A52,INCLUDE,,driver,survey,Turkey,cultural dimensions
+A53,EXCLUDE,AV acceptance only,,,,
+A54,INCLUDE,,driver,survey,15 European countries,nationality
+A55,EXCLUDE,crash statistics only,,,,
+A56,EXCLUDE,no cultural comparison,,,,
+A57,EXCLUDE,off topic,,,,
+A58,EXCLUDE,crash statistics only,,,,
+A59,EXCLUDE,no cultural comparison,,,,
+A60,INCLUDE,,driver,qualitative,China;Australia,within-country groups
+A61,EXCLUDE,AV acceptance only,,,,
+A62,EXCLUDE,off topic,,,,
+A63,EXCLUDE,crash statistics only,,,,
+A64,INCLUDE,,driver,mixed,Norway,within-country groups
+A65,EXCLUDE,off topic,,,,
+A66,EXCLUDE,AV acceptance only,,,,
+A67,EXCLUDE,not empirical (essay),,,,
+A68,EXCLUDE,off topic,,,,
+A69,EXCLUDE,crash statistics only,,,,
+A70,EXCLUDE,duplicate/supplement,,,,
+A71,EXCLUDE,off topic,,,,
+A72,EXCLUDE,no cultural comparison,,,,
+A73,INCLUDE,,cyclist,naturalistic data,,nationality
+A74,INCLUDE,,driver,survey,UAE,nationality;within-country groups
+A75,EXCLUDE,crash statistics only,,,,
+A76,EXCLUDE,off topic,,,,
+A77,EXCLUDE,AV acceptance only,,,,
+A78,EXCLUDE,AV acceptance only,,,,
+A79,EXCLUDE,crash statistics only,,,,
+A80,EXCLUDE,crash statistics only,,,,
+A81,INCLUDE,,driver,survey,Czech Republic;European countries,nationality
+A82,INCLUDE,,driver,qualitative,Australia,within-country groups
+A83,EXCLUDE,crash statistics only,,,,
+A84,EXCLUDE,no cultural comparison,,,,
+A85,MAYBE,cross-city campaign message testing in LMICs; unclear if groups compared on behaviour,,,,
+A86,INCLUDE,,driver,survey,UK;Australia;Sweden;China;Netherlands;Finland;Mexico;Brazil;USA;Canada,nationality
+A87,EXCLUDE,AV acceptance only,,,,
+A88,MAYBE,title only; social characteristics may include nationality,,,,
+A89,EXCLUDE,off topic,,,,
+A90,EXCLUDE,no cultural comparison,,,,
+A91,EXCLUDE,AV ethics preferences only,,,,
+A92,EXCLUDE,no cultural comparison,,,,
+A93,EXCLUDE,off topic,,,,
+A94,EXCLUDE,off topic,,,,
+A95,INCLUDE,,driver;pedestrian;cyclist;motorcyclist,survey,New Zealand,within-country groups
+A96,MAYBE,legal analysis of migrant drivers offences (Russia); unclear empirical comparison,,,,
+A97,EXCLUDE,off topic,,,,
+A98,EXCLUDE,no cultural comparison,,,,
+A99,EXCLUDE,off topic,,,,
+A100,INCLUDE,,motorcyclist,mixed,Malaysia;Indonesia;Vietnam;Bangladesh,nationality;values/norms
+A101,INCLUDE,,driver;pedestrian,observation/video,six European countries,nationality
+A102,EXCLUDE,off topic,,,,
+A103,EXCLUDE,off topic,,,,
+A104,EXCLUDE,off topic,,,,
+A105,EXCLUDE,crash statistics only,,,,
+A106,EXCLUDE,not empirical (essay),,,,
+A107,EXCLUDE,crash statistics only,,,,
+A108,INCLUDE,,driver,observation/video,Kuwait,nationality;within-country groups
+A109,INCLUDE,,pedestrian,observation/video,Colombia;Portugal,nationality;values/norms
+A110,EXCLUDE,off topic,,,,
+A111,EXCLUDE,no cultural comparison,,,,
+A112,EXCLUDE,off topic,,,,
+A113,EXCLUDE,off topic,,,,
+A114,MAYBE,"single ethnic group (Maori), urban vs rural, no comparison with other groups",,,,
+A115,EXCLUDE,off topic,,,,
+A116,MAYBE,title only; personal characteristics may include nationality,,,,
+A117,EXCLUDE,AV ethics preferences only,,,,
+A118,EXCLUDE,not empirical (essay),,,,
+A119,EXCLUDE,off topic,,,,
+A120,EXCLUDE,off topic,,,,
+A121,EXCLUDE,off topic,,,,
+A122,EXCLUDE,off topic,,,,
+A123,EXCLUDE,not English,,,,
+A124,INCLUDE,,motorcyclist,mixed,Nigeria,values/norms;within-country groups
+A125,EXCLUDE,not empirical (essay),,,,
+A126,EXCLUDE,crash statistics only,,,,
+A127,EXCLUDE,no cultural comparison,,,,
+A128,EXCLUDE,no cultural comparison,,,,
+A129,INCLUDE,,driver,survey,European countries,nationality;values/norms
+A130,EXCLUDE,duplicate/supplement,,,,
+A131,MAYBE,sociocultural review but categories are demographics/personality,,,,
+A132,INCLUDE,,driver,survey,USA,within-country groups
+A133,INCLUDE,,driver,simulator/VR,Qatar,within-country groups
+A134,EXCLUDE,off topic,,,,
+A135,EXCLUDE,no cultural comparison,,,,
+A136,EXCLUDE,no cultural comparison,,,,
+A137,INCLUDE,,driver;motorcyclist,survey,UAE,nationality;within-country groups
+A138,EXCLUDE,crash statistics only,,,,
+A139,EXCLUDE,crash statistics only,,,,
+A140,EXCLUDE,off topic,,,,
+A141,EXCLUDE,off topic,,,,
+A142,EXCLUDE,crash statistics only,,,,
+A143,EXCLUDE,no cultural comparison,,,,
+A144,EXCLUDE,duplicate/supplement,,,,
+A145,EXCLUDE,off topic,,,,
+A146,EXCLUDE,off topic,,,,
+A147,EXCLUDE,AV acceptance only,,,,
+A148,EXCLUDE,AV acceptance only,,,,
+A149,EXCLUDE,crash statistics only,,,,
+A150,INCLUDE,,driver,survey,South Africa;Sweden,nationality;values/norms
+A151,EXCLUDE,no cultural comparison,,,,
+A152,EXCLUDE,no cultural comparison,,,,
+A153,EXCLUDE,crash statistics only,,,,
+A154,EXCLUDE,off topic,,,,
+A155,EXCLUDE,off topic,,,,
+A156,INCLUDE,,driver,survey,,nationality
+A157,INCLUDE,,driver,review,,nationality
+A158,EXCLUDE,no cultural comparison,,,,
+A159,EXCLUDE,off topic,,,,
+A160,EXCLUDE,no cultural comparison,,,,
+A161,EXCLUDE,no cultural comparison,,,,
+A162,EXCLUDE,no cultural comparison,,,,
+A163,EXCLUDE,no cultural comparison,,,,
+A164,EXCLUDE,crash statistics only,,,,
+A165,EXCLUDE,no cultural comparison,,,,
+A166,INCLUDE,,driver,survey,USA,within-country groups
+A167,EXCLUDE,off topic,,,,
+A168,EXCLUDE,duplicate/supplement,,,,
+A169,EXCLUDE,off topic,,,,
+A170,EXCLUDE,off topic,,,,
+A171,EXCLUDE,off topic,,,,
+A172,EXCLUDE,no cultural comparison,,,,
+A173,EXCLUDE,no cultural comparison,,,,
+A174,EXCLUDE,off topic,,,,
+A175,INCLUDE,,driver,qualitative,UAE,values/norms;within-country groups
+A176,EXCLUDE,off topic,,,,
+A177,INCLUDE,,driver,survey,USA,within-country groups
+A178,EXCLUDE,duplicate/supplement,,,,
+A179,EXCLUDE,crash statistics only,,,,
+A180,EXCLUDE,off topic,,,,
+A181,EXCLUDE,off topic,,,,
+A182,EXCLUDE,off topic,,,,
+A183,EXCLUDE,off topic,,,,
+A184,EXCLUDE,no cultural comparison,,,,
+A185,EXCLUDE,off topic,,,,
+A186,INCLUDE,,driver,qualitative,Vanuatu,values/norms
+A187,EXCLUDE,off topic,,,,

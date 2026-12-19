@@ -1,0 +1,140 @@
+"n,decision,reason,road_user,method,countries,culture_construct"
+O418,EXCLUDE,no cultural comparison,,,,
+O419,EXCLUDE,off topic,,,,
+O420,EXCLUDE,off topic,,,,
+O421,EXCLUDE,AV ethics preferences only,,,,
+O422,EXCLUDE,off topic,,,,
+O423,EXCLUDE,off topic,,,,
+O424,EXCLUDE,off topic,,,,
+O425,EXCLUDE,off topic,,,,
+O426,EXCLUDE,no cultural comparison,,,,
+O427,EXCLUDE,off topic,,,,
+O428,INCLUDE,Title states cross-cultural comparison of drivers' perception/appraisal of approaching motorcycles (title only),driver,,,nationality
+O429,EXCLUDE,off topic,,,,
+O430,EXCLUDE,no cultural comparison,,,,
+O431,EXCLUDE,off topic,,,,
+O432,EXCLUDE,off topic,,,,
+O433,EXCLUDE,off topic,,,,
+O434,MAYBE,Cultural differences/social norms in children's independent mobility; unclear if empirical and which groups compared,pedestrian;cyclist,,,values/norms
+O435,INCLUDE,Cross-cultural validation and comparison of cycling behaviour (CBQ) in 19 countries,cyclist,survey,19,nationality
+O436,EXCLUDE,no cultural comparison,,,,
+O437,EXCLUDE,off topic,,,,
+O438,INCLUDE,Compares DUI frequency and risk perception across 6 countries,driver,survey,Argentina;Canada;England;Spain;South Africa;United States,nationality
+O439,EXCLUDE,off topic,,,,
+O440,EXCLUDE,no cultural comparison,,,,
+O441,INCLUDE,"Seven-country survey comparing tolerance of violations, dangerous driving, traffic safety culture",driver,survey,7,nationality;traffic safety culture
+O442,EXCLUDE,off topic,,,,
+O443,EXCLUDE,no cultural comparison,,,,
+O444,EXCLUDE,no cultural comparison,,,,
+O445,EXCLUDE,off topic,,,,
+O446,EXCLUDE,off topic,,,,
+O447,INCLUDE,Review chapter on traffic safety culture and how cultural aspects shape driving behaviour across regions,driver,review,,traffic safety culture;conceptual;socio-economic proxies
+O448,MAYBE,Cross-country differences in road signs and drivers' comprehension; unclear if it compares road users or only sign standards,driver,review,,
+O449,EXCLUDE,off topic,,,,
+O450,EXCLUDE,no cultural comparison,,,,
+O451,EXCLUDE,off topic,,,,
+O452,INCLUDE,Naturalistic ADAS field trial comparing Vietnamese and Belgian driver behaviour,driver;AV-interaction,naturalistic data,Vietnam;Belgium,nationality
+O453,INCLUDE,TPB study of school-zone speed compliance comparing Australia and Malaysia (thesis with results),driver,survey,Australia;Malaysia,nationality
+O454,EXCLUDE,AV acceptance only,,,,
+O455,EXCLUDE,off topic,,,,
+O456,EXCLUDE,off topic,,,,
+O457,EXCLUDE,no cultural comparison,,,,
+O458,EXCLUDE,off topic,,,,
+O459,INCLUDE,Compares cycling risk perception of Japanese vs non-Japanese participants and effect of auditory warnings,cyclist,simulator/VR,Japan;non-Japanese (foreign visitors),nationality
+O460,EXCLUDE,off topic,,,,
+O461,EXCLUDE,off topic,,,,
+O462,EXCLUDE,off topic,,,,
+O463,MAYBE,Pompidou Group 12-17 country overview of drug-driving prevalence and enforcement; unclear whether road user behaviour is compared,driver,review,17,
+O464,EXCLUDE,off topic,,,,
+O465,EXCLUDE,off topic,,,,
+O466,MAYBE,"No abstract; title on perceived risk and driving behaviour in emerging-market countries, may contrast countries",driver,,,
+O467,INCLUDE,30-country analysis linking driver remuneration to fatigue/risky driving pathways and fatalities,driver,mixed,30,socio-economic proxies
+O468,EXCLUDE,no cultural comparison,,,,
+O469,EXCLUDE,off topic,,,,
+O470,EXCLUDE,off topic,,,,
+O471,EXCLUDE,no results (study protocol),,,,
+O472,INCLUDE,SARTRE 3 comparison of speeding attitudes/behaviour of UK and other European drivers (23 countries),driver,survey,23,nationality
+O473,INCLUDE,"Invariance study of driving anger, personality and risky attitudes in Italian vs Australian older drivers (title only)",driver,survey,Italy;Australia,nationality
+O474,EXCLUDE,off topic,,,,
+O475,EXCLUDE,off topic,,,,
+O476,EXCLUDE,off topic,,,,
+O477,EXCLUDE,off topic,,,,
+O478,EXCLUDE,off topic,,,,
+O479,INCLUDE,VR study comparing Norwegian and Canadian children incl. pedestrian street-crossing risk management,pedestrian,simulator/VR,Norway;Canada,nationality
+O480,EXCLUDE,off topic,,,,
+O481,INCLUDE,Finnish road-user survey tracking perceived traffic atmosphere (traffic climate) 1991-2005,driver,survey,Finland,traffic climate
+O482,EXCLUDE,off topic,,,,
+O483,EXCLUDE,no cultural comparison,,,,
+O484,EXCLUDE,off topic,,,,
+O485,EXCLUDE,off topic,,,,
+O486,INCLUDE,Compares car-following behaviour across open trajectory datasets from multiple countries (culture-specific headways),driver,naturalistic data,10 datasets (incl. US;China),nationality
+O487,EXCLUDE,off topic,,,,
+O488,EXCLUDE,crash statistics only,,,,
+O489,EXCLUDE,off topic,,,,
+O490,EXCLUDE,not empirical (essay),,,,
+O491,INCLUDE,VR eHMI (smart pole) pedestrian study run in Japan and Norway with cross-cultural analysis,pedestrian;AV-interaction,simulator/VR,Japan;Norway,nationality
+O492,EXCLUDE,off topic,,,,
+O493,EXCLUDE,no cultural comparison,,,,
+O494,EXCLUDE,off topic,,,,
+O495,MAYBE,17-country cyclist personality study; unclear whether countries are compared,cyclist,survey,17,
+O496,EXCLUDE,off topic,,,,
+O497,EXCLUDE,crash statistics only,,,,
+O498,EXCLUDE,off topic,,,,
+O499,EXCLUDE,off topic,,,,
+O500,MAYBE,"9-country comparison of driver monitoring system acceptance profiles; acceptance only, borderline with AV acceptance rule",driver;AV-interaction,survey,Germany;Spain;France;Japan;Poland;Sweden;United Kingdom;United States;China,nationality
+O501,EXCLUDE,off topic,,,,
+O502,EXCLUDE,off topic,,,,
+O503,EXCLUDE,off topic,,,,
+O504,MAYBE,No abstract; 'culture of distracted driving' Iowa survey may measure traffic safety culture,driver,survey,United States (Iowa),traffic safety culture
+O505,EXCLUDE,no cultural comparison,,,,
+O506,EXCLUDE,off topic,,,,
+O507,EXCLUDE,crash statistics only,,,,
+O508,MAYBE,"No abstract; cultural differences in experiencing e-mobility, unclear if about road user behaviour or consumer marketing",driver,,,
+O509,EXCLUDE,no cultural comparison,,,,
+O510,INCLUDE,Lab listening study comparing Japanese and German subjects' adjusted warning-sound levels for quiet vehicles,pedestrian,simulator/VR,Japan;Germany,nationality
+O511,EXCLUDE,crash statistics only,,,,
+O512,EXCLUDE,no cultural comparison,,,,
+O513,INCLUDE,Compares personality and DBQ driving style of Ukrainian vs EU drivers,driver,survey,Ukraine;EU countries,nationality
+O514,EXCLUDE,off topic,,,,
+O515,EXCLUDE,crash statistics only,,,,
+O516,EXCLUDE,off topic,,,,
+O517,EXCLUDE,crash statistics only,,,,
+O518,EXCLUDE,off topic,,,,
+O519,INCLUDE,"Cross-cultural driving simulator study of in-vehicle HMI input devices, UK vs China (title only)",driver,simulator/VR,UK;China,nationality
+O520,INCLUDE,Compares Swedish and Chinese drivers' information requirements for an auditory traffic information system,driver;AV-interaction,mixed,Sweden;China,nationality;traffic safety culture
+O521,EXCLUDE,not English,,,,
+O522,EXCLUDE,off topic,,,,
+O523,EXCLUDE,off topic,,,,
+O524,EXCLUDE,off topic,,,,
+O525,EXCLUDE,off topic,,,,
+O526,INCLUDE,"Compares hazard perception of Chinese, Spanish and UK drivers with clips from all three countries",driver,simulator/VR,China;Spain;UK,nationality
+O527,EXCLUDE,not empirical (essay),,,,
+O528,INCLUDE,Cross-cultural assessment of cycling anger expression in 17 countries (title only),cyclist,survey,17,nationality
+O529,EXCLUDE,crash statistics only,,,,
+O530,EXCLUDE,no cultural comparison,,,,
+O531,EXCLUDE,no cultural comparison,,,,
+O532,EXCLUDE,no cultural comparison,,,,
+O533,EXCLUDE,no results (study protocol),,,,
+O534,EXCLUDE,no cultural comparison,,,,
+O535,EXCLUDE,not English,,,,
+O536,INCLUDE,Take-over request design study comparing UK and Israeli drivers (law-compliance culture) by age,driver;AV-interaction,qualitative,UK;Israel,nationality;values/norms
+O537,INCLUDE,"Title states cross-country comparison of traffic culture, Russia vs Norway (title only)",driver,,Russia;Norway,nationality;values/norms
+O538,EXCLUDE,AV acceptance only,,,,
+O539,INCLUDE,Survey of traffic safety beliefs in 36 countries related to safety index and GDP,driver;pedestrian,survey,36,traffic safety culture;socio-economic proxies
+O540,EXCLUDE,off topic,,,,
+O541,EXCLUDE,off topic,,,,
+O542,EXCLUDE,no cultural comparison,,,,
+O543,EXCLUDE,off topic,,,,
+O544,EXCLUDE,off topic,,,,
+O545,EXCLUDE,no results (study protocol),,,,
+O546,EXCLUDE,off topic,,,,
+O547,EXCLUDE,no cultural comparison,,,,
+O548,EXCLUDE,no cultural comparison,,,,
+O549,EXCLUDE,off topic,,,,
+O550,EXCLUDE,no cultural comparison,,,,
+O551,EXCLUDE,not English,,,,
+O552,EXCLUDE,not empirical (essay),,,,
+O553,EXCLUDE,off topic,,,,
+O554,EXCLUDE,off topic,,,,
+O555,EXCLUDE,off topic,,,,
+O556,INCLUDE,"Multi-participant VR system profiling driving culture, proof-of-concept in US and Israel",driver,simulator/VR,United States;Israel,nationality

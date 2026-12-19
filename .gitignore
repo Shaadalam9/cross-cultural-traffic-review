@@ -1,0 +1,7 @@
+paper/
+fulltext/
+fulltext_check_list.docx
+__pycache__/
+.venv/
+.DS_Store
+data/search_exports/wos_*.txt

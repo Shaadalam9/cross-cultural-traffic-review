@@ -1,0 +1,101 @@
+n,decision,reason,road_user,method,countries,culture_construct
+101,EXCLUDE,AV acceptance only,,,,
+102,EXCLUDE,no cultural comparison,,,,
+103,EXCLUDE,no cultural comparison,,,,
+104,INCLUDE,Hofstede dimensions vs road safety attitudes/policy support across 29 ESRA countries,driver;pedestrian;cyclist,modelling,29,Hofstede; GNI control
+105,INCLUDE,compares DBQ driver behaviour criteria across four driving cultures,driver,survey,Hungary;Turkey;Pakistan;China,nationality (traffic culture)
+106,EXCLUDE,no cultural comparison,,,,
+107,MAYBE,normative essay on cultural variation in speeding norms for AV design; not empirical/review,driver;AV-interaction,qualitative,,driving culture (informal norms)
+108,EXCLUDE,no cultural comparison,,,,
+109,INCLUDE,intercultural eHMI/pedestrian-group crossing study,pedestrian;AV-interaction,survey,Germany;China,nationality
+110,EXCLUDE,no cultural comparison,,,,
+111,INCLUDE,traffic culture framework; driver behaviour compared across N/W vs S European/Middle East countries,driver,mixed,Greece;Iran;Turkey;Finland;Great Britain;Netherlands,"traffic culture; cultural values (uncertainty avoidance, conservatism, egalitarianism); nationality"
+112,EXCLUDE,AV acceptance only,,,,
+113,EXCLUDE,no cultural comparison,,,,
+114,EXCLUDE,no cultural comparison,,,,
+115,EXCLUDE,no cultural comparison,,,,
+116,EXCLUDE,no cultural comparison,,,,
+117,EXCLUDE,no cultural comparison,,,,
+118,EXCLUDE,no cultural comparison,,,,
+119,EXCLUDE,no cultural comparison,,,,
+120,INCLUDE,pedestrian behaviour scale compared across five countries with values,pedestrian,survey,Estonia;Greece;Kosovo;Russia;Turkey,nationality; personal values
+121,EXCLUDE,no cultural comparison,,,,
+122,EXCLUDE,no cultural comparison,,,,
+123,EXCLUDE,no cultural comparison,,,,
+124,EXCLUDE,AV acceptance only,,,,
+125,EXCLUDE,no cultural comparison,,,,
+126,EXCLUDE,no cultural comparison,,,,
+127,INCLUDE,intercultural comparison of vehicle-pedestrian conflict behaviour,pedestrian;driver,observation/video,China;Germany,nationality (driving culture)
+128,MAYBE,cross-cultural survey on choosing pedestrian-first vs driver-first AV; unclear if more than AV preference/acceptance,AV-interaction,survey,Japan;China;USA,nationality
+129,EXCLUDE,no cultural comparison,,,,
+130,EXCLUDE,no cultural comparison,,,,
+131,INCLUDE,cross-regional comparison of driving risk perception and decisions,driver,qualitative,China;Sweden,nationality
+132,EXCLUDE,crash statistics only,,,,
+133,EXCLUDE,no cultural comparison,,,,
+134,EXCLUDE,AV acceptance only,,,,
+135,EXCLUDE,AV acceptance only,,,,
+136,EXCLUDE,AV acceptance only,,,,
+137,INCLUDE,driver behaviour scores modelled with cultural dimensions across 65 countries,driver,modelling,65,Hofstede; Schwartz values; governance; income
+138,EXCLUDE,no cultural comparison,,,,
+139,EXCLUDE,no cultural comparison,,,,
+140,INCLUDE,cycling behaviour compared across 19 countries,cyclist,survey,19,country-based indexes
+141,INCLUDE,vehicle-pedestrian interaction behaviour compared across three cities/countries,pedestrian;driver,modelling,USA;Egypt;Singapore,city/country traffic environment
+142,INCLUDE,Hofstede dimensions related to sign comprehension and DBQ in three countries,driver,survey,India;USA;UK,Hofstede
+143,EXCLUDE,no cultural comparison,,,,
+144,EXCLUDE,no cultural comparison,,,,
+145,EXCLUDE,no cultural comparison,,,,
+146,EXCLUDE,no cultural comparison,,,,
+147,EXCLUDE,no cultural comparison,,,,
+148,EXCLUDE,no cultural comparison,,,,
+149,INCLUDE,individualism-collectivism and driver behaviour compared across two countries,driver,survey,Turkiye;Belgium,individualism-collectivism; nationality
+150,EXCLUDE,no cultural comparison,,,,
+151,EXCLUDE,no cultural comparison,,,,
+152,EXCLUDE,no cultural comparison,,,,
+153,MAYBE,27-country survey on pedestrian behaviour with AVs; unclear whether countries are compared,pedestrian;AV-interaction,survey,27,multinational sample (local norms/region)
+154,EXCLUDE,no cultural comparison,,,,
+155,EXCLUDE,AV acceptance only,,,,
+156,EXCLUDE,no cultural comparison,,,,
+157,EXCLUDE,no cultural comparison,,,,
+158,EXCLUDE,no cultural comparison,,,,
+159,INCLUDE,eHMI pedestrian crossing study replicated across five countries,pedestrian;AV-interaction,survey,Germany;Japan;Singapore;Netherlands;UK,nationality
+160,EXCLUDE,duplicate/supplement,,,,
+161,EXCLUDE,no cultural comparison,,,,
+162,EXCLUDE,no cultural comparison,,,,
+163,EXCLUDE,no cultural comparison,,,,
+164,INCLUDE,review of cross-cultural driving behaviour for intelligent vehicles,driver,review,,driving culture
+165,EXCLUDE,no cultural comparison,,,,
+166,INCLUDE,eHMI pedestrian VR studies in three countries,pedestrian;AV-interaction,simulator/VR,USA;Germany;China,nationality
+167,EXCLUDE,AV acceptance only,,,,
+168,EXCLUDE,no cultural comparison,,,,
+169,EXCLUDE,no cultural comparison,,,,
+170,EXCLUDE,no cultural comparison,,,,
+171,INCLUDE,cyclist expectations of AVs compared across country groups,cyclist;AV-interaction,survey,15,nationality/region (Europe vs North America)
+172,INCLUDE,cross-cultural take-over performance comparison,driver,simulator/VR,USA;Slovenia,nationality/location
+173,EXCLUDE,no cultural comparison,,,,
+174,EXCLUDE,AV acceptance only,,,,
+175,INCLUDE,driver yielding to pedestrians compared between two countries,driver;pedestrian,observation/video,China;Germany,nationality (intercultural)
+176,MAYBE,"defines traffic safety culture (reviews, Delphi, focus groups); no behavioural comparison",driver,mixed,,traffic safety culture
+177,EXCLUDE,no cultural comparison,,,,
+178,EXCLUDE,AV acceptance only,,,,
+179,EXCLUDE,no cultural comparison,,,,
+180,EXCLUDE,no cultural comparison,,,,
+181,EXCLUDE,no cultural comparison,,,,
+182,MAYBE,AV algorithm learning culture-specific driving from naturalistic data of three countries; behavioural comparison secondary,driver,modelling,Germany;China;USA,driving culture (country datasets)
+183,EXCLUDE,no cultural comparison,,,,
+184,EXCLUDE,no cultural comparison,,,,
+185,EXCLUDE,no cultural comparison,,,,
+186,EXCLUDE,no cultural comparison,,,,
+187,EXCLUDE,no cultural comparison,,,,
+188,MAYBE,synthesis of pedestrian behaviour with AVs 'around the world'; unclear if countries compared,pedestrian;AV-interaction,review,,
+189,EXCLUDE,no cultural comparison,,,,
+190,EXCLUDE,no cultural comparison,,,,
+191,EXCLUDE,no cultural comparison,,,,
+192,EXCLUDE,no cultural comparison,,,,
+193,EXCLUDE,no cultural comparison,,,,
+194,EXCLUDE,no cultural comparison,,,,
+195,EXCLUDE,no cultural comparison,,,,
+196,EXCLUDE,no cultural comparison,,,,
+197,EXCLUDE,no cultural comparison,,,,
+198,EXCLUDE,no cultural comparison,,,,
+199,EXCLUDE,no cultural comparison,,,,
+200,EXCLUDE,no cultural comparison,,,,

@@ -1,0 +1,146 @@
+n,decision,reason,road_user,method,countries,culture_construct
+C1,EXCLUDE,no cultural comparison,,,,
+C2,EXCLUDE,AV acceptance only,,,,
+C3,EXCLUDE,no cultural comparison,,,,
+C4,EXCLUDE,no cultural comparison,,,,
+C5,EXCLUDE,crash statistics only,,,,
+C6,INCLUDE,Aggressive driving (self/other) compared across four countries,driver,survey,Finland;United Kingdom;Netherlands;Turkey,nationality
+C7,INCLUDE,SARTRE-4 pedestrian attitudes/perceptions across European countries,pedestrian,survey,19,nationality
+C8,EXCLUDE,crash statistics only,,,,
+C9,EXCLUDE,no cultural comparison,,,,
+C10,INCLUDE,DBQ behaviour compared across four ethnic/national groups in Qatar,driver,survey,Qatar (Qatari;Jordanian;Filipino;Indian subcontinent),nationality;within-country groups
+C11,EXCLUDE,crash statistics only,,,,
+C12,EXCLUDE,no cultural comparison,,,,
+C13,INCLUDE,DBQ compared between domestic and expatriate Iranian drivers,driver,survey,Iran;expatriates in 20+ countries,nationality
+C14,EXCLUDE,crash statistics only,,,,
+C15,INCLUDE,Traffic problems and driver behaviour compared between Swedish and Chinese drivers,driver;AV-interaction,mixed,Sweden;China,nationality
+C16,INCLUDE,"Simulator study of driver advisory system use, Swedish vs Chinese drivers",driver;AV-interaction,simulator/VR,Sweden;China,nationality
+C17,EXCLUDE,no cultural comparison,,,,
+C18,EXCLUDE,crash statistics only,,,,
+C19,EXCLUDE,no cultural comparison,,,,
+C20,EXCLUDE,no cultural comparison,,,,
+C21,MAYBE,"Nine-country sample; focus is gender, country appears only as a consistency check",driver,survey,9,nationality
+C22,INCLUDE,Road safety perception and sign comprehension differ by tourist nationality in Thailand,driver,survey,Thailand (international tourists),nationality
+C23,EXCLUDE,no cultural comparison,,,,
+C24,EXCLUDE,crash statistics only,,,,
+C25,EXCLUDE,no cultural comparison,,,,
+C26,EXCLUDE,no cultural comparison,,,,
+C27,MAYBE,LHT vs RHT driver groups (rules linked to culture); unclear whether groups are from different countries,driver,simulator/VR,,conceptual
+C28,INCLUDE,SARTRE-4 report comparing road user attitudes/behaviour across European countries,driver;pedestrian;cyclist;motorcyclist,survey,19,nationality
+C29,INCLUDE,Title: aggressive driving and driver behaviours across countries (no abstract),driver,survey,,nationality
+C30,INCLUDE,Pedestrian following/red-light crossing modelled for France vs Japan,pedestrian,modelling,France;Japan,nationality
+C31,MAYBE,eHMI/AV interaction data from three countries; abstract too thin to tell if countries are compared,AV-interaction;pedestrian;driver,mixed,Germany;Greece;United Kingdom,nationality
+C32,EXCLUDE,crash statistics only,,,,
+C33,EXCLUDE,AV acceptance only,,,,
+C34,EXCLUDE,no cultural comparison,,,,
+C35,INCLUDE,DBQ violations compared across 18 countries via crowdsourcing,driver,survey,18,nationality
+C36,EXCLUDE,no cultural comparison,,,,
+C37,EXCLUDE,no cultural comparison,,,,
+C38,INCLUDE,"Cycling behaviour (levels, purpose, who cycles) compared across 17 countries",cyclist,survey,17,nationality
+C39,EXCLUDE,AV acceptance only,,,,
+C40,INCLUDE,Overview of horn honking as cultural communication across ten countries,driver,review,10,nationality;conceptual
+C41,EXCLUDE,no cultural comparison,,,,
+C42,EXCLUDE,off topic,,,,
+C43,EXCLUDE,AV acceptance only,,,,
+C44,EXCLUDE,no cultural comparison,,,,
+C45,EXCLUDE,no cultural comparison,,,,
+C46,EXCLUDE,AV acceptance only,,,,
+C47,EXCLUDE,no cultural comparison,,,,
+C48,EXCLUDE,no cultural comparison,,,,
+C49,EXCLUDE,no cultural comparison,,,,
+C50,EXCLUDE,no cultural comparison,,,,
+C51,EXCLUDE,no cultural comparison,,,,
+C52,EXCLUDE,AV acceptance only,,,,
+C53,EXCLUDE,AV acceptance only,,,,
+C54,EXCLUDE,no cultural comparison,,,,
+C55,INCLUDE,DBQ compared between Tunisian and Algerian drivers,driver,survey,Tunisia;Algeria,nationality
+C56,EXCLUDE,AV acceptance only,,,,
+C57,EXCLUDE,no cultural comparison,,,,
+C58,EXCLUDE,not empirical (essay),,,,
+C59,INCLUDE,"Review of cultural barriers incl. aggressive driving, speeding, eco-driving across 28 countries",driver,review,28,conceptual;values/norms
+C60,EXCLUDE,no cultural comparison,,,,
+C61,EXCLUDE,no cultural comparison,,,,
+C62,EXCLUDE,off topic,,,,
+C63,INCLUDE,ESRA3 gender differences in risky driving related to country gender-equality level (39 countries),driver,survey,39,nationality;socio-economic proxies;values/norms
+C64,EXCLUDE,no cultural comparison,,,,
+C65,EXCLUDE,no cultural comparison,,,,
+C66,EXCLUDE,no cultural comparison,,,,
+C67,EXCLUDE,no cultural comparison,,,,
+C68,EXCLUDE,crash statistics only,,,,
+C69,EXCLUDE,no cultural comparison,,,,
+C70,EXCLUDE,off topic,,,,
+C71,INCLUDE,Review comparing pedestrian speed and gap acceptance across Asian countries,pedestrian,review,,nationality
+C72,EXCLUDE,crash statistics only,,,,
+C73,INCLUDE,Spanish DBQ validation reports differences by cultural background,driver,survey,Spain,within-country groups
+C74,EXCLUDE,crash statistics only,,,,
+C75,EXCLUDE,crash statistics only,,,,
+C76,EXCLUDE,no cultural comparison,,,,
+C77,EXCLUDE,no cultural comparison,,,,
+C78,EXCLUDE,crash statistics only,,,,
+C79,INCLUDE,Fatalistic beliefs and road safety attitudes in Brazil and Ecuador,driver;pedestrian,survey,Brazil;Ecuador,nationality;values/norms
+C80,EXCLUDE,no cultural comparison,,,,
+C81,EXCLUDE,no cultural comparison,,,,
+C82,EXCLUDE,no cultural comparison,,,,
+C83,EXCLUDE,no cultural comparison,,,,
+C84,INCLUDE,"Driver behaviour, attitudes and risk perception compared between Malaysia and Singapore",driver,survey,Malaysia;Singapore,nationality
+C85,INCLUDE,Fatalism measured and related to violations/errors of Turkish professional drivers,driver,survey,Turkey,values/norms
+C86,EXCLUDE,no cultural comparison,,,,
+C87,EXCLUDE,no cultural comparison,,,,
+C88,EXCLUDE,AV acceptance only,,,,
+C89,EXCLUDE,crash statistics only,,,,
+C90,EXCLUDE,off topic,,,,
+C91,EXCLUDE,AV acceptance only,,,,
+C92,EXCLUDE,crash statistics only,,,,
+C93,EXCLUDE,no cultural comparison,,,,
+C94,INCLUDE,Gender roles/stereotypes and driving behaviour compared between Turkiye and France,driver,survey,Turkey;France,nationality
+C95,EXCLUDE,AV acceptance only,,,,
+C96,INCLUDE,Title: drivers' traffic behaviour patterns across three countries (no abstract),driver,,3,nationality
+C97,MAYBE,Driver aggression/stress scales with samples from four Spanish-speaking countries; unclear if countries are compared,driver,survey,Mexico;Guatemala;Costa Rica;Spain,nationality
+C98,EXCLUDE,no cultural comparison,,,,
+C99,EXCLUDE,no cultural comparison,,,,
+C100,EXCLUDE,no cultural comparison,,,,
+C101,EXCLUDE,not empirical (essay),,,,
+C102,INCLUDE,Traffic safety attitudes of foreign residents in Japan compared by nationality/region,pedestrian,survey,Japan (residents from Southeast/South Asia;Europe/North America),nationality
+C103,EXCLUDE,no cultural comparison,,,,
+C104,EXCLUDE,crash statistics only,,,,
+C105,EXCLUDE,no cultural comparison,,,,
+C106,INCLUDE,Country-by-country ESRA comparison of African women's and men's attitudes and behaviour,driver;pedestrian,mixed,,nationality
+C107,EXCLUDE,no cultural comparison,,,,
+C108,EXCLUDE,no cultural comparison,,,,
+C109,INCLUDE,Speeding prevalence compared across five countries,driver,naturalistic data,Germany;Italy;Japan;China;United States,nationality
+C110,EXCLUDE,no cultural comparison,,,,
+C111,EXCLUDE,off topic,,,,
+C112,INCLUDE,ESRA behaviour and attitudes in Korea compared with 24 Western countries,driver,survey,25,nationality
+C113,EXCLUDE,no cultural comparison,,,,
+C114,EXCLUDE,no cultural comparison,,,,
+C115,EXCLUDE,no cultural comparison,,,,
+C116,EXCLUDE,no cultural comparison,,,,
+C117,INCLUDE,Route familiarity and self-reported driving compared between Italian and Norwegian drivers,driver,survey,Italy;Norway,nationality
+C118,EXCLUDE,no cultural comparison,,,,
+C119,EXCLUDE,crash statistics only,,,,
+C120,EXCLUDE,off topic,,,,
+C121,EXCLUDE,no results (study protocol),,,,
+C122,INCLUDE,ESRA3 self-reported DUI and attitudes compared across 39 countries,driver,survey,39,nationality
+C123,EXCLUDE,no cultural comparison,,,,
+C124,EXCLUDE,no cultural comparison,,,,
+C125,EXCLUDE,no cultural comparison,,,,
+C126,EXCLUDE,no cultural comparison,,,,
+C127,EXCLUDE,no cultural comparison,,,,
+C128,EXCLUDE,off topic,,,,
+C129,EXCLUDE,no cultural comparison,,,,
+C130,MAYBE,Cross-cultural (22 cities) gaze and perceived safety in AV mobility scenes; unclear if road-user interaction or acceptance/ethics,AV-interaction;pedestrian,online experiment,22 cities,nationality
+C131,EXCLUDE,no cultural comparison,,,,
+C132,EXCLUDE,no cultural comparison,,,,
+C133,EXCLUDE,no cultural comparison,,,,
+C134,INCLUDE,Child pedestrian crossing behaviour observed in Italy and Croatia,pedestrian,observation/video,Italy;Croatia,nationality
+C135,EXCLUDE,no cultural comparison,,,,
+C136,EXCLUDE,no cultural comparison,,,,
+C137,EXCLUDE,no cultural comparison,,,,
+C138,EXCLUDE,no cultural comparison,,,,
+C139,EXCLUDE,no cultural comparison,,,,
+C140,EXCLUDE,no cultural comparison,,,,
+C141,EXCLUDE,off topic,,,,
+C142,EXCLUDE,no cultural comparison,,,,
+C143,EXCLUDE,off topic,,,,
+C144,EXCLUDE,no cultural comparison,,,,
+C145,EXCLUDE,no cultural comparison,,,,

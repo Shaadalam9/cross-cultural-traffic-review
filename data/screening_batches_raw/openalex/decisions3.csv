@@ -1,0 +1,140 @@
+n,decision,reason,road_user,method,countries,culture_construct
+O279,EXCLUDE,crash statistics only,,,,
+O280,EXCLUDE,no cultural comparison,,,,
+O281,EXCLUDE,no cultural comparison,,,,
+O282,INCLUDE,13-country survey of drivers' route diversion behaviour with country groups compared,driver,survey,13,nationality
+O283,EXCLUDE,no results (study protocol),,,,
+O284,EXCLUDE,no cultural comparison,,,,
+O285,INCLUDE,Title: cross-cultural comparison of visual search and hazard perception response times,driver,simulator/VR,,nationality
+O286,INCLUDE,Cyclist anger situations compared between Australia and New Zealand,cyclist,survey,Australia;New Zealand,nationality
+O287,EXCLUDE,no cultural comparison,,,,
+O288,INCLUDE,Title: cross-cultural comparison of driving skills in four countries,driver,survey,4,nationality
+O289,INCLUDE,Bus drivers' driving style and work conditions compared between Ghana and Norway; national road safety culture,driver,mixed,Ghana;Norway,nationality;traffic safety culture
+O290,INCLUDE,Turkish learner drivers; traffic safety climate scale measured in relation to driver behaviour,driver,survey,Turkey,traffic climate
+O291,INCLUDE,Youth road-safety risk perceptions compared between The Gambia and Tanzania,driver;pedestrian,survey,Gambia;Tanzania,nationality
+O292,EXCLUDE,not English,,,,
+O293,INCLUDE,Japanese DBI factor structure and correlates compared with British data; cross-cultural differences,driver,survey,Japan;UK,nationality
+O294,EXCLUDE,crash statistics only,,,,
+O295,EXCLUDE,no results (study protocol),,,,
+O296,EXCLUDE,no cultural comparison,,,,
+O297,MAYBE,China (crash data) and Pakistan (survey) studied separately under traffic safety culture model; unclear if compared,driver,mixed,China;Pakistan,nationality;traffic safety culture
+O298,EXCLUDE,AV acceptance only,,,,
+O299,EXCLUDE,off topic,,,,
+O300,EXCLUDE,crash statistics only,,,,
+O301,EXCLUDE,no results (study protocol),,,,
+O302,INCLUDE,E-scooter riders' risky behaviours and attitudes compared across regions in 39-country ESRA data,cyclist,survey,39,nationality
+O303,INCLUDE,Title: cross-cultural psychometric evaluation of driving style (MDSI) in young adults,driver,survey,,nationality
+O304,EXCLUDE,off topic,,,,
+O305,EXCLUDE,crash statistics only,,,,
+O306,EXCLUDE,no cultural comparison,,,,
+O307,EXCLUDE,off topic,,,,
+O308,EXCLUDE,no cultural comparison,,,,
+O309,EXCLUDE,not English,,,,
+O310,EXCLUDE,no cultural comparison,,,,
+O311,EXCLUDE,no cultural comparison,,,,
+O312,EXCLUDE,crash statistics only,,,,
+O313,INCLUDE,Indonesian motorcyclists' behaviours analysed with a traffic safety culture model; cultural issues observed,motorcyclist,mixed,Indonesia,traffic safety culture
+O314,INCLUDE,Title: individualism-collectivism and pedestrian safety compared in Iran and Pakistan,pedestrian,survey,Iran;Pakistan,cultural dimensions;nationality
+O315,EXCLUDE,no cultural comparison,,,,
+O316,EXCLUDE,off topic,,,,
+O317,EXCLUDE,no cultural comparison,,,,
+O318,EXCLUDE,no cultural comparison,,,,
+O319,EXCLUDE,no cultural comparison,,,,
+O320,INCLUDE,Traffic psychology test results compared between Austria and Turkey,driver,mixed,Austria;Turkey,nationality
+O321,EXCLUDE,no cultural comparison,,,,
+O322,INCLUDE,Traffic sign comprehension compared among drivers in four countries,driver,survey,Canada;Finland;Israel;Poland,nationality
+O323,EXCLUDE,no cultural comparison,,,,
+O324,EXCLUDE,no cultural comparison,,,,
+O325,EXCLUDE,not empirical (essay),,,,
+O326,EXCLUDE,crash statistics only,,,,
+O327,EXCLUDE,off topic,,,,
+O328,EXCLUDE,no cultural comparison,,,,
+O329,EXCLUDE,no cultural comparison,,,,
+O330,INCLUDE,"Naturalistic driving data on ADAS use compared across Chinese, Swedish and US markets",driver;AV-interaction,naturalistic data,China;Sweden;USA,nationality
+O331,EXCLUDE,off topic,,,,
+O332,EXCLUDE,no cultural comparison,,,,
+O333,EXCLUDE,no results (study protocol),,,,
+O334,EXCLUDE,no cultural comparison,,,,
+O335,EXCLUDE,no results (study protocol),,,,
+O336,MAYBE,"No abstract; title mentions cultural ethics and cross-national study of vehicle accidents in Jordan, behaviour focus unclear",driver,,Jordan,values/norms
+O337,EXCLUDE,no cultural comparison,,,,
+O338,EXCLUDE,no cultural comparison,,,,
+O339,INCLUDE,Systematic review of gender effects on violations/errors considering cultural context (WEIRD vs other countries),driver,review,,nationality;conceptual
+O340,INCLUDE,Roadside advertising distraction perceptions and behaviour compared between Jordan and Kuwait,driver,mixed,Jordan;Kuwait,nationality
+O341,EXCLUDE,off topic,,,,
+O342,EXCLUDE,off topic,,,,
+O343,INCLUDE,Car-following behaviour of Chinese and German drivers compared in a simulator,driver,simulator/VR,China;Germany,nationality
+O344,INCLUDE,Driver attitude/attribution survey includes cross-cultural comparison of British and Victorian (Australian) young drivers,driver,survey,UK;Australia,nationality
+O345,EXCLUDE,no cultural comparison,,,,
+O346,EXCLUDE,no cultural comparison,,,,
+O347,EXCLUDE,no cultural comparison,,,,
+O348,EXCLUDE,off topic,,,,
+O349,INCLUDE,Review of pedestrian behaviour factors focusing on culturally and linguistically diverse communities,pedestrian,review,,within-country groups;values/norms
+O350,EXCLUDE,off topic,,,,
+O351,EXCLUDE,crash statistics only,,,,
+O352,EXCLUDE,no cultural comparison,,,,
+O353,EXCLUDE,no cultural comparison,,,,
+O354,EXCLUDE,no results (study protocol),,,,
+O355,INCLUDE,Title: cross-cultural effects on detecting driving hazards (flicker test),driver,simulator/VR,,nationality
+O356,INCLUDE,Drink-driving attitudes and behaviour compared between West and East German drivers (cross-cultural),driver,survey,West Germany;East Germany,within-country groups
+O357,EXCLUDE,no cultural comparison,,,,
+O358,INCLUDE,Thesis includes cross-cultural TOR design study comparing Israeli and UK drivers (traffic-law compliance context),driver;AV-interaction,mixed,Israel;UK,nationality;values/norms
+O359,INCLUDE,"i-DREAMS driving behaviour outcomes compared across Belgium, UK and Germany",driver,naturalistic data,Belgium;UK;Germany,nationality
+O360,INCLUDE,Title: comparison of driver behaviour in Greece and Palestine (West Bank),driver,,Greece;Palestine,nationality
+O361,INCLUDE,West Yorkshire commuters; traffic climate scale measured with commuting stress and satisfaction,driver;pedestrian;cyclist,survey,UK,traffic climate
+O362,INCLUDE,"Title: young driver risky behaviour and crash predictors compared in Australia, New Zealand and Colombia",driver,survey,Australia;New Zealand;Colombia,nationality
+O363,INCLUDE,Tests cross-cultural generalisability of anti-social motivation and accident risk in Czechoslovak bus drivers vs prior findings,driver,mixed,Czechoslovakia,nationality
+O364,INCLUDE,"Title: DBQ in Bulgaria, Romania and Serbia",driver,survey,Bulgaria;Romania;Serbia,nationality
+O365,EXCLUDE,no cultural comparison,,,,
+O366,EXCLUDE,off topic,,,,
+O367,EXCLUDE,no cultural comparison,,,,
+O368,EXCLUDE,crash statistics only,,,,
+O369,EXCLUDE,off topic,,,,
+O370,EXCLUDE,no cultural comparison,,,,
+O371,EXCLUDE,off topic,,,,
+O372,EXCLUDE,no cultural comparison,,,,
+O373,EXCLUDE,no cultural comparison,,,,
+O374,EXCLUDE,off topic,,,,
+O375,MAYBE,Four-country survey of medicine-impaired driving behaviour; unclear whether countries are compared,driver,survey,4,nationality
+O376,INCLUDE,Title: young driver risks compared between Israel and Queensland,driver,survey,Israel;Australia,nationality
+O377,EXCLUDE,crash statistics only,,,,
+O378,EXCLUDE,off topic,,,,
+O379,EXCLUDE,no cultural comparison,,,,
+O380,INCLUDE,Title: English adaptation of ARDES with cross-cultural equivalence testing,driver,survey,,nationality
+O381,EXCLUDE,no cultural comparison,,,,
+O382,EXCLUDE,off topic,,,,
+O383,EXCLUDE,crash statistics only,,,,
+O384,MAYBE,No abstract; taxi drivers' safety culture could be traffic safety culture or organisational,driver,qualitative,,traffic safety culture
+O385,INCLUDE,"Cycling behaviour (violations, errors, positive) compared by region across 19 countries",cyclist,survey,19,nationality
+O386,EXCLUDE,AV ethics preferences only,,,,
+O387,EXCLUDE,off topic,,,,
+O388,EXCLUDE,off topic,,,,
+O389,EXCLUDE,no cultural comparison,,,,
+O390,EXCLUDE,off topic,,,,
+O391,INCLUDE,"Hazard perception/prediction test compared across China, Spain, UK and Israel",driver,simulator/VR,China;Spain;UK;Israel,nationality
+O392,EXCLUDE,no cultural comparison,,,,
+O393,EXCLUDE,off topic,,,,
+O394,EXCLUDE,off topic,,,,
+O395,EXCLUDE,no cultural comparison,,,,
+O396,EXCLUDE,no cultural comparison,,,,
+O397,EXCLUDE,no cultural comparison,,,,
+O398,INCLUDE,Traffic safety culture and aggressive behaviour of Jordanian drivers (AAA Traffic Safety Culture items),driver,survey,Jordan,traffic safety culture
+O399,EXCLUDE,crash statistics only,,,,
+O400,EXCLUDE,off topic,,,,
+O401,EXCLUDE,no cultural comparison,,,,
+O402,INCLUDE,Title: traffic accident statistics and risk perceptions compared in Japan and the United States,driver,survey,Japan;USA,nationality
+O403,EXCLUDE,off topic,,,,
+O404,EXCLUDE,no cultural comparison,,,,
+O405,EXCLUDE,off topic,,,,
+O406,EXCLUDE,off topic,,,,
+O407,EXCLUDE,off topic,,,,
+O408,EXCLUDE,crash statistics only,,,,
+O409,EXCLUDE,crash statistics only,,,,
+O410,MAYBE,German mobile-phone-use survey data incl. ESRA multi-country data; unclear whether Germany is compared with other countries; traffic climate survey,driver,survey,Germany,traffic climate
+O411,EXCLUDE,off topic,,,,
+O412,INCLUDE,Effect of i-DREAMS interventions on driving risk compared between Belgium and UK,driver,naturalistic data,Belgium;UK,nationality
+O413,INCLUDE,Simulated highway driving under dual task compared between US and Korean drivers,driver,simulator/VR,USA;South Korea,nationality
+O414,EXCLUDE,off topic,,,,
+O415,INCLUDE,Title: V2V communication system designed for and compared between Chinese and German drivers,driver;AV-interaction,,China;Germany,nationality
+O416,EXCLUDE,not empirical (essay),,,,
+O417,EXCLUDE,no cultural comparison,,,,

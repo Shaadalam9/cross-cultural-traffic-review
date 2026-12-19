@@ -1,0 +1,140 @@
+n,decision,reason,road_user,method,countries,culture_construct
+O1,EXCLUDE,no cultural comparison,,,,
+O2,INCLUDE,Germany vs China pedestrian compliance with AV communication strategies,AV-interaction;pedestrian,online experiment,Germany;China,nationality
+O3,EXCLUDE,no results (study protocol),,,,
+O4,INCLUDE,Report on road safety culture of road users in selected African countries (title only),driver;pedestrian,mixed,African countries (number not given),traffic safety culture
+O5,INCLUDE,ESRA3 cyclist attitudes and behaviour across 39 countries,cyclist,survey,39,nationality;traffic safety culture
+O6,INCLUDE,"Ghana vs Norway risk perception, attitudes and behaviour of VRUs",pedestrian;cyclist,survey,Ghana;Norway,nationality;values/norms
+O7,INCLUDE,Title: cross-cultural differences in driver risk perception,driver,survey,,nationality
+O8,INCLUDE,Traffic safety climate of road users in Germany (title only),driver,survey,Germany,traffic climate
+O9,INCLUDE,"Motorcyclist behaviour and belief systems framed as traffic safety culture, Indonesia",motorcyclist,survey,Indonesia,traffic safety culture
+O10,INCLUDE,Title: cross-cultural differences in drivers' speed choice,driver,survey,,nationality
+O11,INCLUDE,"Pedestrian Behaviour Questionnaire validated across low-, middle- and high-income countries",pedestrian,survey,,nationality;socio-economic proxies
+O12,INCLUDE,Qatar professional drivers' TSC; origin/nationality predicts risky driving,driver,survey,Qatar,traffic safety culture;within-country groups
+O13,EXCLUDE,no cultural comparison,,,,
+O14,INCLUDE,Spatial variation of traffic climate and motorcyclists in Vietnam (title only),motorcyclist,survey,Vietnam,traffic climate;within-country groups
+O15,INCLUDE,Cross-cultural comparison of parental risk perceptions of child pedestrian safety,pedestrian,survey,,nationality
+O16,MAYBE,"No abstract; AV bullying intentions, may compare countries",AV-interaction;driver;pedestrian,survey,,
+O17,INCLUDE,Title: cross-cultural differences in driver self-assessment,driver,survey,,nationality
+O18,INCLUDE,Title: cross-cultural differences in driver risk-taking,driver,survey,,nationality
+O19,INCLUDE,Traffic climate related to driver behaviour of taxi drivers,driver,survey,,traffic climate
+O20,INCLUDE,Greece vs Palestine driver behaviour and road safety culture,driver,survey,Greece;Palestine,nationality;traffic safety culture
+O21,EXCLUDE,AV ethics preferences only,,,,
+O22,INCLUDE,Pedestrian perceptions and TSC in 3 African vs 3 European countries,pedestrian,mixed,Tanzania;Ghana;Zambia;Norway;Netherlands;Sweden,nationality;traffic safety culture
+O23,INCLUDE,Norwegian vs Greek HGV drivers' aggressive violations and national road safety culture,driver,survey,Norway;Greece,nationality;traffic safety culture;values/norms
+O24,INCLUDE,Scoping review of traffic safety culture and e-hailing driving behaviour,driver,review,,traffic safety culture
+O25,INCLUDE,Title: cross-cultural driving behaviours in six countries,driver,survey,6,nationality
+O26,MAYBE,"No abstract; VRU safety in selected EU countries, unclear if behaviour or crash data",pedestrian;cyclist;motorcyclist,,,
+O27,EXCLUDE,no results (study protocol),,,,
+O28,EXCLUDE,not empirical (essay),,,,
+O29,EXCLUDE,AV ethics preferences only,,,,
+O30,EXCLUDE,crash statistics only,,,,
+O31,EXCLUDE,not empirical (essay),,,,
+O32,INCLUDE,"Traffic climate, driver behaviour and accidents in China (title only)",driver,survey,China,traffic climate
+O33,MAYBE,ESRA1 initiative overview in 38 countries; unclear whether country comparisons are reported,driver;pedestrian;cyclist,survey,38,nationality;traffic safety culture
+O34,EXCLUDE,no results (study protocol),,,,
+O35,INCLUDE,"Traffic climate and driver behaviour, Turkey vs China",driver,survey,Turkey;China,nationality;traffic climate
+O36,EXCLUDE,not empirical (essay),,,,
+O37,INCLUDE,Systematic review of pedestrian traffic safety culture (title only),pedestrian,review,,traffic safety culture
+O38,EXCLUDE,not empirical (essay),,,,
+O39,INCLUDE,Bibliometric review of pedestrian traffic safety culture research (title only),pedestrian,review,,traffic safety culture
+O40,INCLUDE,Title: cross-cultural driving skills in six countries,driver,survey,6,nationality
+O41,INCLUDE,ESRA3 VRU attitudes and unsafe behaviour across 39 countries,pedestrian;cyclist;motorcyclist,survey,39,nationality
+O42,EXCLUDE,no cultural comparison,,,,
+O43,EXCLUDE,no cultural comparison,,,,
+O44,INCLUDE,"Traffic climate and driver behaviours, explicit and implicit measures (title only)",driver,survey,,traffic climate
+O45,INCLUDE,Australian vs Finnish drivers' self-assessed skills,driver,survey,Australia;Finland,nationality
+O46,INCLUDE,Title: cross-cultural comparison of aberrant driving behaviours,driver,survey,,nationality
+O47,EXCLUDE,no cultural comparison,,,,
+O48,EXCLUDE,no cultural comparison,,,,
+O49,INCLUDE,"Traffic safety culture components predict cannabis-impaired driving, US",driver,survey,USA,traffic safety culture
+O50,INCLUDE,Ghana vs Norway bus driver fatigue and national road safety culture,driver,mixed,Ghana;Norway,nationality;traffic safety culture
+O51,EXCLUDE,no cultural comparison,,,,
+O52,MAYBE,Thesis reviewing TSC/pedestrian safety programmes in France and Sweden for the US; unclear whether road user behaviour is compared,pedestrian,review,France;Sweden;USA,traffic safety culture
+O53,INCLUDE,Traffic safety culture and prosocial driver behaviour towards cyclists (title only),driver;cyclist,survey,,traffic safety culture
+O54,INCLUDE,Drivers overtaking cyclists compared across four European countries (UDrive),driver;cyclist,naturalistic data,4,nationality
+O55,INCLUDE,ESRA1 key results on self-declared behaviour across 25 countries,driver;pedestrian;cyclist,survey,25,nationality;traffic safety culture
+O56,EXCLUDE,no results (study protocol),,,,
+O57,INCLUDE,Traffic climate mediating resilience and driver behaviours,driver,survey,,traffic climate
+O58,INCLUDE,"Traffic climate and risky riding of young motorcyclists, Vietnam (title only)",motorcyclist,survey,Vietnam,traffic climate
+O59,INCLUDE,"Traffic climate moderates anxiety-driver behaviour link, Turkey",driver,survey,Turkey,traffic climate
+O60,INCLUDE,"Speeding intentions (TPB) compared in Thailand, Laos, Cambodia",driver,survey,Thailand;Laos;Cambodia,nationality
+O61,INCLUDE,Title: cross-cultural study of the Manchester DBQ,driver,survey,,nationality
+O62,EXCLUDE,no cultural comparison,,,,
+O63,INCLUDE,Canadian drivers' TSC; nationality region and religion predict perceptions,driver,survey,Canada,traffic safety culture;within-country groups
+O64,EXCLUDE,no cultural comparison,,,,
+O65,EXCLUDE,AV acceptance only,,,,
+O66,MAYBE,"No abstract; cross-cultural actor maps of responsibility for road safety, unclear if road users' perceptions",driver,qualitative,,
+O67,EXCLUDE,no cultural comparison,,,,
+O68,INCLUDE,Poland vs Russia road users' views of traffic accidents and safety,driver;pedestrian,survey,Poland;Russia,nationality
+O69,INCLUDE,UK vs Hong Kong drivers' imagined interaction with AVs; cultural differences reported,AV-interaction;driver,survey,UK;Hong Kong,nationality
+O70,INCLUDE,Drink driving of car drivers and motorcyclists across 19 countries (SARTRE 4),driver;motorcyclist,survey,19,nationality
+O71,INCLUDE,"TSC and crash involvement of drivers/riders, Athens vs Rhodes",driver;motorcyclist,survey,Greece,traffic safety culture;within-country groups
+O72,INCLUDE,Title: cross-cultural effects on drivers' hazard perception,driver,,,nationality
+O73,INCLUDE,Hofstede dimensions predict road safety performance and support for policy measures,driver,survey,,cultural dimensions;nationality
+O74,INCLUDE,"Title: cross-cultural differences in self-reported driving of professional driver students, Ecuador",driver,survey,Ecuador,nationality
+O75,EXCLUDE,no cultural comparison,,,,
+O76,INCLUDE,"Turkish vs Israeli drivers' traffic climate, motivation and driving styles",driver,survey,Turkey;Israel,nationality;traffic climate
+O77,INCLUDE,Norway vs Greece valuation of freedom to take risk (values) and rider/driver behaviour,driver;motorcyclist,survey,Norway;Greece,nationality;values/norms;traffic safety culture
+O78,INCLUDE,"Qualitative TSC of young drivers and speeding, Queensland",driver,qualitative,Australia,traffic safety culture;within-country groups
+O79,INCLUDE,"Road safety culture assessed via observed violations of road users, Brescia",driver;pedestrian;cyclist;motorcyclist,observation/video,Italy,traffic safety culture
+O80,EXCLUDE,no cultural comparison,,,,
+O81,EXCLUDE,no cultural comparison,,,,
+O82,INCLUDE,"Dissertation on traffic climate and motorcyclist behaviour, Vietnam (title only)",motorcyclist,survey,Vietnam,traffic climate
+O83,EXCLUDE,off topic,,,,
+O84,EXCLUDE,AV acceptance only,,,,
+O85,INCLUDE,French vs Australian cyclists' and drivers' perceived risk,cyclist;driver,survey,France;Australia,nationality
+O86,INCLUDE,"Trends in US traffic safety culture indicators (norms, behaviours)",driver,survey,USA,traffic safety culture
+O87,EXCLUDE,AV acceptance only,,,,
+O88,EXCLUDE,no cultural comparison,,,,
+O89,EXCLUDE,AV acceptance only,,,,
+O90,EXCLUDE,AV acceptance only,,,,
+O91,INCLUDE,Title: age and cross-cultural comparison of drivers' workload in simulated driving,driver,simulator/VR,,nationality
+O92,INCLUDE,Title: cross-cultural comparison of drivers' self-evaluated skill,driver,survey,,nationality
+O93,EXCLUDE,no cultural comparison,,,,
+O94,INCLUDE,"TSC of European drivers from SARTRE 4, attitudes linked to country fatality rates",driver,survey,European countries (SARTRE 4),traffic safety culture;nationality
+O95,INCLUDE,"Grounded-theory model of taxi drivers' traffic safety culture, Iran",driver,qualitative,Iran,traffic safety culture
+O96,INCLUDE,"Valuation of freedom to take risk and risk taking in Norway, Israel, Greece",driver,survey,Norway;Israel;Greece,nationality;values/norms;traffic safety culture
+O97,EXCLUDE,not empirical (essay),,,,
+O98,EXCLUDE,no cultural comparison,,,,
+O99,EXCLUDE,off topic,,,,
+O100,INCLUDE,"Traffic safety climate mediates personality and dangerous driving, China",driver,survey,China,traffic climate
+O101,EXCLUDE,not empirical (essay),,,,
+O102,INCLUDE,Driving anger measurement invariance across three Western Balkan countries,driver,survey,3 (Western Balkans),nationality
+O103,INCLUDE,"Measured TSC and self-reported behaviour, Edmonton Canada",driver,survey,Canada,traffic safety culture
+O104,INCLUDE,DBQ in Kano compared with other Nigerian regions; cultural factors,driver,survey,Nigeria,within-country groups
+O105,EXCLUDE,crash statistics only,,,,
+O106,INCLUDE,Impaired driving compared across 32 countries (ESRA),driver,survey,32,nationality
+O107,INCLUDE,Traffic safety climate mediates pedestrian inconvenience and behaviour (title only),pedestrian,survey,,traffic climate
+O108,EXCLUDE,AV ethics preferences only,,,,
+O109,MAYBE,"No abstract; TSC and safety performance, unclear whether road user behaviour or countries compared",driver,,,traffic safety culture
+O110,EXCLUDE,no cultural comparison,,,,
+O111,INCLUDE,Cross-national TSC and speeding across 31 countries (ESRA3),driver,survey,31,traffic safety culture;nationality
+O112,EXCLUDE,not empirical (essay),,,,
+O113,INCLUDE,UK vs Malaysian drivers' visual attention to driving scenes,driver,online experiment,UK;Malaysia,nationality
+O114,INCLUDE,"Traffic climate and driver behaviour in Finland, Greece, Sweden, Turkey",driver,survey,Finland;Greece;Sweden;Turkey,nationality;traffic climate
+O115,MAYBE,Cross-cultural ADAS requirements framed but only Chinese naturalistic data described; unclear whether compared with other countries,driver,naturalistic data,China,nationality
+O116,EXCLUDE,no cultural comparison,,,,
+O117,EXCLUDE,no cultural comparison,,,,
+O118,EXCLUDE,no cultural comparison,,,,
+O119,EXCLUDE,no cultural comparison,,,,
+O120,INCLUDE,"Driver gaze/controllability in naturalistic driving, China vs Europe vs USA",driver,naturalistic data,China;Europe;USA,nationality
+O121,MAYBE,"No abstract; ESRA data for Korea, unclear whether compared with other countries",driver;pedestrian,survey,Korea,
+O122,EXCLUDE,no cultural comparison,,,,
+O123,INCLUDE,"Traffic climate and driver behaviours, Turkey vs China (dissertation)",driver,survey,Turkey;China,nationality;traffic climate
+O124,INCLUDE,"Operationalising and measuring TSC (disapproval of speeding etc.), US",driver,survey,USA,traffic safety culture
+O125,INCLUDE,"Drivers' traffic safety culture and crash involvement, Baghdad",driver,survey,Iraq,traffic safety culture
+O126,INCLUDE,ESRA3 road safety performance and culture across 39 countries,driver;pedestrian;cyclist;motorcyclist,survey,39,nationality;traffic safety culture
+O127,EXCLUDE,crash statistics only,,,,
+O128,EXCLUDE,no cultural comparison,,,,
+O129,INCLUDE,"Vehicle-pedestrian conflicts (TTC), Beijing vs Munich",driver;pedestrian,observation/video,China;Germany,nationality
+O130,EXCLUDE,off topic,,,,
+O131,EXCLUDE,no cultural comparison,,,,
+O132,INCLUDE,Driver profiles from values and traffic safety climate (title only),driver,survey,,values/norms;traffic climate
+O133,EXCLUDE,crash statistics only,,,,
+O134,INCLUDE,Ten-country study of drivers' headway risk-taking (1981),driver,observation/video,10,nationality
+O135,EXCLUDE,not empirical (essay),,,,
+O136,INCLUDE,"TSC and cannabis-impaired driving compared across user groups and states, US",driver,survey,USA,traffic safety culture;within-country groups
+O137,EXCLUDE,crash statistics only,,,,
+O138,INCLUDE,Korean vs UK drivers' driving style and fuel consumption,driver,naturalistic data,Korea;UK,nationality
+O139,INCLUDE,"Road safety culture and aberrant riding of three-wheeler riders, Ghana (title only)",motorcyclist,survey,Ghana,traffic safety culture

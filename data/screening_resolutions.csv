@@ -1,0 +1,225 @@
+n,decision,reason,needs_full_text_check,note
+13,EXCLUDE,no cultural comparison,no,"Two sites (France, Greece); differences attributed to infrastructure, sites not compared as cultures"
+14,EXCLUDE,no results (study protocol),no,Describes planned Sri Lanka-Germany studies without results; cite in introduction only
+20,EXCLUDE,duplicate/supplement,no,Same US-Germany-Panama survey as n8 (2025 conference version of the 2026 journal article); n8 kept
+3,EXCLUDE,duplicate/supplement,no,Dissertation on the ESRA3 data also reported in n11; n11 kept; use n3 for speeding and DUI results
+30,EXCLUDE,no cultural comparison,no,"Three European cities, not compared and not named in the abstract"
+59,INCLUDE,compares traffic climate and driver skills between Turkey and Sweden,no,Consistent with n90 (traffic climate compared across countries)
+67,INCLUDE,"compares acceptability of AV driving decisions that hinder another driver across China, Germany, Japan, USA",no,"Norms about acceptable driving behaviour, not technology acceptance"
+86,EXCLUDE,no cultural comparison,no,"International sample, nationalities not compared"
+91,INCLUDE,compares traffic climate and driving skills across 8 countries,no,Same Hi-Drive data as n90; consistent with n59
+107,EXCLUDE,not empirical (essay),no,Normative argument on cultural speeding norms; useful for discussion (RQ4)
+128,EXCLUDE,AV ethics preferences only,no,"Crash-dilemma choice, no road user behaviour"
+153,INCLUDE,"pedestrian-AV interaction survey, participants from 27 countries",yes,Abstract does not say whether countries are compared; full text not reachable here
+176,INCLUDE,conceptual review defining traffic safety culture (RQ1),no,"Literature review, Delphi and focus groups"
+182,INCLUDE,"compares naturalistic highway driving between Germany, China, USA",no,Observation data (naturalistic datasets) plus modelling
+188,INCLUDE,synthesis of pedestrian behaviour and AV interaction around the world,yes,Report; unclear whether countries are compared; full text not reachable here
+209,EXCLUDE,no cultural comparison,no,"Single city; social identity and peer norms, no national-culture construct measured"
+240,EXCLUDE,duplicate/supplement,no,Thesis whose simulator study is published as n294
+248,INCLUDE,cyclist-AV crowdsourcing with large international samples,yes,Unclear whether countries are compared; ask the authors (Bazilinskyy) or check full text
+260,EXCLUDE,AV ethics preferences only,no,"Risk-distribution preferences, no road user behaviour"
+290,EXCLUDE,AV acceptance only,no,"Passenger interface preference and trust (Sweden, Japan)"
+149,EXCLUDE,duplicate/supplement,no,Repository version of n17 (same Belgium-Turkey study); n17 kept
+O7,INCLUDE,Title: cross-cultural differences in driver risk perception,yes,No abstract; included on title alone
+O8,INCLUDE,Traffic safety climate of road users in Germany (title only),yes,No abstract; included on title alone
+O10,INCLUDE,Title: cross-cultural differences in drivers' speed choice,yes,No abstract; included on title alone
+O11,INCLUDE,"Pedestrian Behaviour Questionnaire validated across low-, middle- and high-income countries",yes,No abstract; included on title alone
+O14,INCLUDE,Spatial variation of traffic climate and motorcyclists in Vietnam (title only),yes,No abstract; included on title alone
+O15,INCLUDE,Cross-cultural comparison of parental risk perceptions of child pedestrian safety,yes,No abstract; included on title alone
+O17,INCLUDE,Title: cross-cultural differences in driver self-assessment,yes,No abstract; included on title alone
+O18,INCLUDE,Title: cross-cultural differences in driver risk-taking,yes,No abstract; included on title alone
+O25,INCLUDE,Title: cross-cultural driving behaviours in six countries,yes,No abstract; included on title alone
+O32,INCLUDE,"Traffic climate, driver behaviour and accidents in China (title only)",yes,No abstract; included on title alone
+O35,INCLUDE,"Traffic climate and driver behaviour, Turkey vs China",yes,No abstract; included on title alone
+O37,INCLUDE,Systematic review of pedestrian traffic safety culture (title only),yes,No abstract; included on title alone
+O39,INCLUDE,Bibliometric review of pedestrian traffic safety culture research (title only),yes,No abstract; included on title alone
+O40,INCLUDE,Title: cross-cultural driving skills in six countries,yes,No abstract; included on title alone
+O44,INCLUDE,"Traffic climate and driver behaviours, explicit and implicit measures (title only)",yes,No abstract; included on title alone
+O45,INCLUDE,Australian vs Finnish drivers' self-assessed skills,yes,No abstract; included on title alone
+O46,INCLUDE,Title: cross-cultural comparison of aberrant driving behaviours,yes,No abstract; included on title alone
+O53,INCLUDE,Traffic safety culture and prosocial driver behaviour towards cyclists (title only),yes,No abstract; included on title alone
+O58,INCLUDE,"Traffic climate and risky riding of young motorcyclists, Vietnam (title only)",yes,No abstract; included on title alone
+O61,INCLUDE,Title: cross-cultural study of the Manchester DBQ,yes,No abstract; included on title alone
+O72,INCLUDE,Title: cross-cultural effects on drivers' hazard perception,yes,No abstract; included on title alone
+O74,INCLUDE,"Title: cross-cultural differences in self-reported driving of professional driver students, Ecuador",yes,No abstract; included on title alone
+O76,INCLUDE,"Turkish vs Israeli drivers' traffic climate, motivation and driving styles",yes,No abstract; included on title alone
+O82,INCLUDE,"Dissertation on traffic climate and motorcyclist behaviour, Vietnam (title only)",yes,No abstract; included on title alone
+O91,INCLUDE,Title: age and cross-cultural comparison of drivers' workload in simulated driving,yes,No abstract; included on title alone
+O92,INCLUDE,Title: cross-cultural comparison of drivers' self-evaluated skill,yes,No abstract; included on title alone
+O100,INCLUDE,"Traffic safety climate mediates personality and dangerous driving, China",yes,No abstract; included on title alone
+O107,INCLUDE,Traffic safety climate mediates pedestrian inconvenience and behaviour (title only),yes,No abstract; included on title alone
+O132,INCLUDE,Driver profiles from values and traffic safety climate (title only),yes,No abstract; included on title alone
+O138,INCLUDE,Korean vs UK drivers' driving style and fuel consumption,yes,No abstract; included on title alone
+O139,INCLUDE,"Road safety culture and aberrant riding of three-wheeler riders, Ghana (title only)",yes,No abstract; included on title alone
+O145,INCLUDE,title: traffic safety culture among Norwegian cyclists (no abstract),yes,No abstract; included on title alone
+O146,INCLUDE,title: behavioural and attitudinal group differences in traffic safety culture (no abstract),yes,No abstract; included on title alone
+O148,INCLUDE,title: cross-cultural evidence on pedestrian stress near e-scooter traffic (no abstract),yes,No abstract; included on title alone
+O159,INCLUDE,title: international cross-cultural study of driver behaviour and opinions (no abstract),yes,No abstract; included on title alone
+O163,INCLUDE,title: cross-cultural driving simulator study of behaviour in critical situations (no abstract),yes,No abstract; included on title alone
+O172,INCLUDE,"title: cross-cultural pedestrian speed perception and crossing decisions, South Africa vs Germany (no abstract)",yes,No abstract; included on title alone
+O180,INCLUDE,"personality, mind-wandering and driving behaviour compared in Australian and Italian drivers",yes,No abstract; included on title alone
+O192,INCLUDE,title: traffic safety climate perception by drivers' resilience and skill evaluation (no abstract),yes,No abstract; included on title alone
+O200,INCLUDE,title: cross-national comparison of European drivers' opinions on traffic measures (SARTRE),yes,No abstract; included on title alone
+O214,INCLUDE,title: young drivers' driving styles compared between Israel and Queensland (no abstract),yes,No abstract; included on title alone
+O225,INCLUDE,"title: universal and cultural preferences for AV external communication in China, USA and Germany (no abstract)",yes,No abstract; included on title alone
+O228,INCLUDE,title: hazard perception differentiates driving experience cross-culturally (no abstract),yes,No abstract; included on title alone
+O244,INCLUDE,title: cross-cultural road sign comprehension (no abstract),yes,No abstract; included on title alone
+O251,INCLUDE,title: cross-cultural analysis of aggressive driving in Serbia and Romania (no abstract),yes,No abstract; included on title alone
+O258,INCLUDE,title: driver anger and aggression in three European countries (no abstract),yes,No abstract; included on title alone
+O265,INCLUDE,title: safety culture among bus drivers in Norway and Greece (no abstract),yes,No abstract; included on title alone
+O285,INCLUDE,Title: cross-cultural comparison of visual search and hazard perception response times,yes,No abstract; included on title alone
+O288,INCLUDE,Title: cross-cultural comparison of driving skills in four countries,yes,No abstract; included on title alone
+O303,INCLUDE,Title: cross-cultural psychometric evaluation of driving style (MDSI) in young adults,yes,No abstract; included on title alone
+O314,INCLUDE,Title: individualism-collectivism and pedestrian safety compared in Iran and Pakistan,yes,No abstract; included on title alone
+O355,INCLUDE,Title: cross-cultural effects on detecting driving hazards (flicker test),yes,No abstract; included on title alone
+O360,INCLUDE,Title: comparison of driver behaviour in Greece and Palestine (West Bank),yes,No abstract; included on title alone
+O362,INCLUDE,"Title: young driver risky behaviour and crash predictors compared in Australia, New Zealand and Colombia",yes,No abstract; included on title alone
+O364,INCLUDE,"Title: DBQ in Bulgaria, Romania and Serbia",yes,No abstract; included on title alone
+O376,INCLUDE,Title: young driver risks compared between Israel and Queensland,yes,No abstract; included on title alone
+O380,INCLUDE,Title: English adaptation of ARDES with cross-cultural equivalence testing,yes,No abstract; included on title alone
+O402,INCLUDE,Title: traffic accident statistics and risk perceptions compared in Japan and the United States,yes,No abstract; included on title alone
+O415,INCLUDE,Title: V2V communication system designed for and compared between Chinese and German drivers,yes,No abstract; included on title alone
+O428,INCLUDE,Title states cross-cultural comparison of drivers' perception/appraisal of approaching motorcycles (title only),yes,No abstract; included on title alone
+O473,INCLUDE,"Invariance study of driving anger, personality and risky attitudes in Italian vs Australian older drivers (title only)",yes,No abstract; included on title alone
+O519,INCLUDE,"Cross-cultural driving simulator study of in-vehicle HMI input devices, UK vs China (title only)",yes,No abstract; included on title alone
+O528,INCLUDE,Cross-cultural assessment of cycling anger expression in 17 countries (title only),yes,No abstract; included on title alone
+O537,INCLUDE,"Title states cross-country comparison of traffic culture, Russia vs Norway (title only)",yes,No abstract; included on title alone
+O577,INCLUDE,Title: national correlates of self-reported traffic violations across 41 countries,yes,No abstract; included on title alone
+O609,INCLUDE,Title: individualism moderates trust-violation link (cultural dimension),yes,No abstract; included on title alone
+O684,INCLUDE,Title: cultural predictors of intention to drive under influence of cannabis,yes,No abstract; included on title alone
+C29,INCLUDE,Title: aggressive driving and driver behaviours across countries (no abstract),yes,No abstract; included on title alone
+C96,INCLUDE,Title: drivers' traffic behaviour patterns across three countries (no abstract),yes,No abstract; included on title alone
+O233,EXCLUDE,duplicate/supplement,no,Conference version of O219; O219 kept
+O198,EXCLUDE,duplicate/supplement,no,Thesis containing the study published as O141; O141 kept
+C38,EXCLUDE,off topic,no,"Compares how much people cycle (travel behaviour), not traffic behaviour"
+O16,EXCLUDE,no cultural comparison,no,Single-country (China) survey of intentions to bully AVs as far as known; no abstract shows a country comparison.
+O26,EXCLUDE,crash statistics only,no,"Cross-country VRU safety analysis based on crash/fatality data, not road user behaviour."
+O33,EXCLUDE,duplicate/supplement,no,Another record of the ESRA paper O55.
+O52,EXCLUDE,off topic,no,Thesis reviewing national road safety programmes in France/Sweden; road user behaviour not compared.
+O66,INCLUDE,Cross-cultural comparison of perceived responsibility for road safety (Actor Maps) across countries,yes,No abstract; need to confirm whose perceptions (road users vs documents) are compared.
+O109,INCLUDE,"Relates traffic safety culture to safety performance, likely across countries",yes,No abstract; need to confirm TSC is measured among road users and countries compared.
+O115,EXCLUDE,no cultural comparison,no,Only Chinese naturalistic driving data evaluated; no comparison group or cultural measure.
+O121,EXCLUDE,no cultural comparison,no,Single-country ESRA survey; no cultural construct or comparison
+O143,EXCLUDE,no cultural comparison,no,Single autobiographical case on road safety literacy; no group comparison or measured cultural construct.
+O164,EXCLUDE,no cultural comparison,no,Baghdad survey where 'traffic safety culture' is education level; no cultural construct or group comparison.
+O179,EXCLUDE,crash statistics only,no,Country benchmarking of crash and road safety management data; behavioural indicators are secondary.
+O182,INCLUDE,Chapter on cross-cultural differences in specific driving practices,yes,Need to confirm whether cross-cultural observational data are presented rather than argument only.
+O217,INCLUDE,"Pedestrian attitudes, perceptions and behaviour patterns across European countries",yes,No abstract; need to confirm countries are compared.
+O218,INCLUDE,UK vs Japan experiments on blame and trust after AV/human-driver traffic incidents,no,"Cross-country perception of traffic interactions involving AVs and human drivers, interpreted via cultural values; borderline with acceptance."
+O240,EXCLUDE,no cultural comparison,no,Pooled DUI prevalence and risk estimates; between-country differences noted only in passing.
+O248,EXCLUDE,off topic,no,"Compares planners/professionals and crash data in Sweden vs California, not road users."
+O262,INCLUDE,Review including US vs Denmark comparison of young driver risk and American masculinity norms,yes,Need to check how much of the review is a cross-national behavioural comparison.
+O275,INCLUDE,Risky driving acceptance across heterogeneous driver sub-cultures,yes,No abstract; need to confirm sub-cultures are cultural/national groups.
+O297,INCLUDE,Pakistan driver survey measuring fatalism beliefs with aberrant driving (plus China data),no,Fatalism as a cultural belief is measured in relation to driving behaviour.
+O336,INCLUDE,"Cultural ethics and vehicle accidents, cross-national study on Jordanian roads",yes,No abstract; need to confirm road user behaviour and cultural groups are compared.
+O375,EXCLUDE,no cultural comparison,no,Four-country sample analysed for individual predictors; countries not compared.
+O384,INCLUDE,Qualitative study of taxi drivers' safety culture,yes,No abstract; need to confirm it is traffic safety culture rather than organisational culture.
+O410,INCLUDE,German traffic climate survey and ESRA data compared with other countries on phone use,yes,Need to confirm Germany is compared with other ESRA countries or traffic climate is analysed.
+O434,EXCLUDE,not empirical (essay),no,Reflective paper on cultural norms of children's mobility without empirical comparison.
+O448,INCLUDE,Cross-country differences in drivers' comprehension of road signs,yes,Need to confirm drivers from different countries are compared rather than sign standards only.
+O463,EXCLUDE,off topic,no,"Cross-national overview of drug-driving laws, enforcement and prevalence data, not road user behaviour comparison."
+O466,INCLUDE,Perceived risk and driving behaviour in emerging-market countries,yes,No abstract; may contrast countries' risk perception and driving.
+O495,EXCLUDE,no cultural comparison,no,17-country cyclist sample pooled for personality associations; countries not compared.
+O500,EXCLUDE,AV acceptance only,no,Cross-national acceptance of driver monitoring systems only; no behaviour or interaction.
+O504,INCLUDE,Iowa survey framing distracted driving as traffic safety culture,yes,No abstract; need to confirm a safety culture construct is measured.
+O508,EXCLUDE,off topic,no,"Marketing study of cultural differences in e-mobility experience, not road user behaviour."
+O569,EXCLUDE,off topic,no,Expert interpretive model of traffic-safety management culture from four experts; no road-user data.
+O582,EXCLUDE,off topic,no,"Chinese vs German usability of in-vehicle map HMI buttons; interface design, not road-user behaviour."
+O597,EXCLUDE,crash statistics only,no,Immigrant safety culture tested only against tract-level pedestrian/cyclist crash counts.
+O600,EXCLUDE,no cultural comparison,no,Meta-analysis of distraction and risky driving; countries not compared.
+O644,EXCLUDE,duplicate/supplement,no,"Another record of O597 (immigrant safety culture and crashes, crash data only)."
+O690,INCLUDE,Turkish young drivers: traffic climate as moderator of risk-taking,yes,Traffic climate measured; check that the thesis is in English (abstract is).
+O697,EXCLUDE,duplicate/supplement,no,Dataset record supplementing a traffic climate article; no results in this record.
+O714,EXCLUDE,no cultural comparison,no,School transport stakeholder needs across countries; road user behaviour not compared.
+O732,EXCLUDE,off topic,no,Jeepney decorations and drivers' values/problems by region; not road user behaviour.
+O744,EXCLUDE,off topic,no,"Cross-country incidence of passenger carsickness; physiological, not road user behaviour or attitudes."
+O764,EXCLUDE,off topic,no,"Exploratory Germany vs Mexico in-vehicle assistant command phrasing; HMI design, not road-user behaviour."
+O786,EXCLUDE,off topic,no,"Urban design study of street vibrancy perception in US vs Turkey, not traffic behaviour."
+O852,INCLUDE,International study of seatbelt use and attitudes across countries,yes,No abstract; need to confirm countries are compared.
+C21,EXCLUDE,no cultural comparison,no,Focus is gender; nine countries serve only as a consistency check.
+C27,INCLUDE,Left- vs right-hand traffic driver groups compared on overtaking response time,yes,Need to confirm the groups come from different countries/cultures.
+C31,INCLUDE,"interACT road-user interaction data from Germany, Greece and UK",yes,Abstract too thin to tell whether countries are compared.
+C97,INCLUDE,"Driver aggression, rule-breaking and stress in four Spanish-speaking countries",yes,"Need to confirm countries are compared (e.g., invariance or mean differences)."
+C130,INCLUDE,Cross-cultural (22 cities) perceived safety and gaze in AV and non-AV mobility scenes,yes,Perception of traffic scenes linked to socio-cultural context; check whether cities/cultures are compared beyond acceptance.
+O385,EXCLUDE,duplicate/supplement,no,Data article for the sample reported in O435; O435 kept
+O204,EXCLUDE,duplicate/supplement,no,Second report of the Washington State Twitter study; O178 kept
+W10,INCLUDE,drivers facing unfamiliar foreign road rules,yes,Chinese drivers at familiar and unfamiliar intersections; check whether the unfamiliar rules are another country's
+W1017,EXCLUDE,off topic,no,"Perception of streetscape design quality, not road user behaviour"
+W713,EXCLUDE,not empirical (essay),no,Workshop abstract on validating test batteries; no behaviour data
+W194,EXCLUDE,AV acceptance only,no,Meta-analysis of trust in anthropomorphic AVs; culture only as a moderator of trust
+W223,EXCLUDE,AV acceptance only,no,Perceived security of passengers in shared AVs
+W256,EXCLUDE,off topic,no,"General human-computer interaction tool, not driving"
+W377,EXCLUDE,no cultural comparison,no,Gender and environmental barriers in bikesharing; no cultural comparison
+W382,EXCLUDE,off topic,no,"Licence, car ownership and mode choice, not road behaviour"
+W523,EXCLUDE,off topic,no,Symbolism of transport modes and mode choice
+W526,EXCLUDE,off topic,no,"Commuters' mode, route and departure choice"
+W91,EXCLUDE,off topic,no,"Social grouping and touching of pedestrians in shopping areas, not traffic behaviour"
+W173,EXCLUDE,no cultural comparison,no,Broad review of in-vehicle warning design; culture only a sub-theme
+W83,INCLUDE,included on title alone,yes,No abstract; included on title alone
+W3,INCLUDE,16-country comparison; abstract cut off,yes,Abstract truncated before method and results
+A9,EXCLUDE,crash statistics only,no,"Societal values framing, but only crash data are compared"
+A16,INCLUDE,drivers' racial attitudes and response to pedestrians of another group,yes,No abstract; included on title alone
+A85,EXCLUDE,no cultural comparison,no,Campaign message testing; cities not compared on behaviour
+A88,EXCLUDE,no cultural comparison,no,Title only; no cultural group named
+A96,EXCLUDE,not empirical (essay),no,Legal analysis of offences by migrants
+A114,EXCLUDE,no cultural comparison,no,"One ethnic group, urban vs rural"
+A116,EXCLUDE,no cultural comparison,no,Title only; no cultural group named
+A131,EXCLUDE,no cultural comparison,no,Review of demographic and personality factors
+A281,EXCLUDE,no cultural comparison,no,No abstract; residency status not a cultural group
+A284,EXCLUDE,no cultural comparison,no,Deprivation study; ethnicity only a breakdown
+A291,EXCLUDE,crash statistics only,no,Working-group report on alcohol-involved pedestrian casualties
+A310,EXCLUDE,not empirical (essay),no,Best-practice report
+A337,EXCLUDE,off topic,no,Method for a road safety performance index
+A415,EXCLUDE,crash statistics only,no,Exposure and crash risk of immigrant drivers
+A479,EXCLUDE,off topic,no,Police enforcement disparities
+A537,EXCLUDE,no cultural comparison,no,Review of socio-demographic factors
+A551,EXCLUDE,not empirical (essay),no,Title only; design proposal for culturally adaptive interfaces
+A574,EXCLUDE,not empirical (essay),no,Discusses cultural factors without measuring them
+A607,EXCLUDE,off topic,no,Bus drivers' physiological workload and data sharing
+A635,EXCLUDE,off topic,no,"Drug use, not road user behaviour"
+A659,EXCLUDE,no cultural comparison,no,Drinking patterns; ethnicity among many social factors
+A841,EXCLUDE,no cultural comparison,no,One country compared with published norms
+A853,EXCLUDE,not empirical (essay),no,"Book chapter, empirical status unclear"
+A916,INCLUDE,critique of transferring traffic psychology across cultures,no,Conceptual
+A1079,EXCLUDE,no cultural comparison,no,"Urban/rural identity, not culture"
+A1105,EXCLUDE,off topic,no,Immigrants' fear of crime
+A1134,EXCLUDE,not empirical (essay),no,Book chapter on ethnic stereotypes of driving
+A1137,EXCLUDE,no cultural comparison,no,Ethnicity of a target in an attribution experiment
+A1152,EXCLUDE,off topic,no,Police stop disparities
+A1199,EXCLUDE,no cultural comparison,no,"Rider survey in five countries reports crashes and e-bike interest, no behaviour comparison"
+A1225,EXCLUDE,no cultural comparison,no,Nationality one of several predictors
+A1244,EXCLUDE,no cultural comparison,no,Nationality one of several predictors
+A1278,EXCLUDE,not empirical (essay),no,Stakeholder survey for a best-practice compendium
+A1279,EXCLUDE,off topic,no,"Pollution-aware walking, not road behaviour"
+A1386,EXCLUDE,AV acceptance only,no,Acceptability of shared micromobility
+A1427,EXCLUDE,no cultural comparison,no,"One community, no comparison group"
+A1446,EXCLUDE,not empirical (essay),no,Expert ranking of safety issues
+A1542,EXCLUDE,off topic,no,Title only; cycling uptake
+A1630,EXCLUDE,not empirical (essay),no,Expert ranking of safety issues
+A1,INCLUDE,included on title alone,yes,No abstract; included on title alone
+A2,INCLUDE,included on title alone,yes,No abstract; included on title alone
+A17,INCLUDE,included on title alone,yes,No abstract; included on title alone
+A30,INCLUDE,included on title alone,yes,No abstract; included on title alone
+A52,INCLUDE,included on title alone,yes,No abstract; included on title alone
+A73,INCLUDE,included on title alone,yes,No abstract; included on title alone
+A150,INCLUDE,included on title alone,yes,No abstract; included on title alone
+A166,INCLUDE,included on title alone,yes,No abstract; included on title alone
+A175,INCLUDE,included on title alone,yes,No abstract; included on title alone
+A238,INCLUDE,included on title alone,yes,No abstract; included on title alone
+A244,INCLUDE,included on title alone,yes,No abstract; included on title alone
+A265,INCLUDE,included on title alone,yes,No abstract; included on title alone
+A287,INCLUDE,included on title alone,yes,No abstract; included on title alone
+A340,INCLUDE,included on title alone,yes,No abstract; included on title alone
+A416,INCLUDE,included on title alone,yes,No abstract; included on title alone
+A446,INCLUDE,included on title alone,yes,No abstract; included on title alone
+A502,INCLUDE,included on title alone,yes,No abstract; included on title alone
+A623,INCLUDE,included on title alone,yes,No abstract; included on title alone
+A701,INCLUDE,included on title alone,yes,No abstract; included on title alone
+A739,INCLUDE,included on title alone,yes,No abstract; included on title alone
+A749,INCLUDE,included on title alone,yes,No abstract; included on title alone
+A760,INCLUDE,included on title alone,yes,No abstract; included on title alone
+A857,INCLUDE,included on title alone,yes,No abstract; included on title alone
+A936,INCLUDE,included on title alone,yes,No abstract; included on title alone
+A1026,INCLUDE,included on title alone,yes,No abstract; included on title alone
+A1151,INCLUDE,included on title alone,yes,No abstract; included on title alone
+A1322,INCLUDE,included on title alone,yes,No abstract; included on title alone
