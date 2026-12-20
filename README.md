@@ -1,8 +1,16 @@
 # Cross-cultural differences in road user behaviour: scoping review
 
-Data and code of a scoping review (PRISMA-ScR) of research on how road user behaviour differs between countries and cultures, and what this means for automated vehicles. The review covers drivers, pedestrians, cyclists, motorcyclists and interaction with automated vehicles, with no limit on publication year.
+Code of a scoping review (PRISMA-ScR) of research on how road user behaviour differs between countries and cultures, and what this means for automated vehicles. The review covers drivers, pedestrians, cyclists, motorcyclists and interaction with automated vehicles, with no limit on publication year.
 
 The code runs the searches, keeps every screening and charting decision, and produces all counts, tables and figures from these files. `analysis.py` prints every value and table with a descriptive name, so each result can be checked.
+
+## Data
+
+The data are not in this repository. They are published on 4TU.ResearchData, https://doi.org/10.4121/a76eaf73-47da-45b6-b412-34d0043e23c6, under the CC BY 4.0 licence. Download them and put the files in a folder `data/` next to `analysis.py`; the table below describes its contents.
+
+## Licence
+
+The code is released under the MIT licence (see `LICENSE`). The data are released under CC BY 4.0 on 4TU.ResearchData.
 
 ## Layout
 
@@ -10,7 +18,7 @@ The code runs the searches, keeps every screening and charting decision, and pro
 |---|---|
 | `review_protocol.md` | research questions, eligibility criteria, search, charting form |
 | `analysis.py` | builds all counts, tables, figures and the bibliography of the included sources from `data/` |
-| `search_openalex.py` | runs the OpenAlex search (`search`), the backward and forward citation chasing (`chase`) and the supplementary search with further culture terms (`supplement`) |
+| `search_openalex.py` | runs the OpenAlex search (`search`), the backward and forward citation chasing (`chase`) the supplementary search with further culture terms (`supplement`) and the supplementary search for crowdsourcing studies (`crowd`) |
 | `search_databases.py` | the same Boolean string in Scopus, Web of Science, IEEE Xplore and the ACM Digital Library, through APIs (Scopus, Web of Science; key in the environment) or from export files; `query scopus`, `query wos`, `query ieee` or `query acm` prints the string |
 | `fetch_metadata.py` | looks up DOI and full author lists on Crossref, and a link and authors in OpenAlex for sources without a DOI (needs network; cached in `data/crossref_metadata.csv`) |
 | `fetch_who.py` | downloads the WHO road traffic death rates per country (Global Health Observatory, indicator RS_198) into `data/who_road_death_rates.csv` |
@@ -22,6 +30,7 @@ The code runs the searches, keeps every screening and charting decision, and pro
 | `data/records_scopus.csv` | new records from the Scopus search (IDs S1, S2, ...) |
 | `data/records_ieee.csv`, `data/records_acm.csv` | new records from the IEEE Xplore and ACM Digital Library searches (IDs E1, ... and M1, ...) |
 | `data/records_supplement.csv` | new records from the supplementary OpenAlex search (IDs A1, A2, ...) |
+| `data/records_crowdsourcing.csv` | new records from the OpenAlex search for crowdsourcing studies (IDs G1, G2, ...) |
 | `data/records_other_sources.csv` | records found outside these searches, with decisions |
 | `data/screening_title_abstract*.csv` | title/abstract decision per record, one file per search, with road user, method, countries and culture construct |
 | `data/screening_resolutions.csv` | decisions that override the title/abstract decision: undecided records, duplicate reports, records judged on their title alone |
@@ -61,6 +70,7 @@ python3 search_openalex.py chase
 
 ```bash
 python3 search_openalex.py supplement
+python3 search_openalex.py crowd
 ```
 
 ```bash

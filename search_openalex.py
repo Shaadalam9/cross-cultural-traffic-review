@@ -3,7 +3,11 @@
 1. search:  runs the review's Boolean string over titles and abstracts in OpenAlex and saves every record.
 2. supplement: runs a second string with culture terms the first one lacked (international comparison,
             nationality, immigrants, ethnic groups and similar) and keeps the records the earlier searches missed.
-3. chase:   for every included source, collects the works it cites (backward) and the works citing it
+3. crowd: runs a third string for studies that used crowdsourcing (crowdsourcing platforms, YouTube or dashcam
+            video, street-level imagery) to compare road users across countries, and keeps the records the earlier
+            searches missed. Added on 2026-12-19, because such studies often describe a multi-country sample
+            without the culture terms of the main string.
+4. chase:   for every included source, collects the works it cites (backward) and the works citing it
             (forward), keeps those whose title or abstract matches the same culture and road-user terms,
             and saves them.
 
@@ -14,10 +18,13 @@ Outputs
   data/records_chasing.csv                              chasing records not already in an earlier set
   data/search_exports/openalex_supplement_<date>.json  raw OpenAlex records of the supplementary search
   data/records_supplement.csv                           supplementary records not already in an earlier set
+  data/search_exports/openalex_crowd_<date>.json       raw OpenAlex records of the crowdsourcing search
+  data/records_crowdsourcing.csv                        crowdsourcing records not already in an earlier set
 
 Run:  python3 search_openalex.py search
       python3 search_openalex.py chase      (after the included sources are known)
       python3 search_openalex.py supplement
+      python3 search_openalex.py crowd
 """
 
 import csv
@@ -51,6 +58,12 @@ CULTURE_EXTRA = ('("international comparison" OR "country differences" OR "diffe
                  '"across countries" OR "cross-country" OR nationality OR "cultural factors" OR "cultural background" OR '
                  'immigrant OR migrant OR (ethnic AND (behaviour OR behavior OR attitudes OR norms OR perception)))')
 QUERY_SUPPLEMENT = f"{CULTURE_EXTRA} AND {USERS} AND {ROAD} AND NOT {CULTURE}"
+# Crowdsourced participants or data, combined with the road-user and road blocks and a block for countries
+CROWD = ('(crowdsourcing OR crowdsourced OR "crowd-sourced" OR "Mechanical Turk" OR MTurk OR Prolific OR Appen OR '
+         'CrowdFlower OR "Figure Eight" OR YouTube OR dashcam OR "dash cam" OR "dashboard camera" OR "Street View" OR '
+         'Mapillary)')
+COUNTRIES = "(countries OR nationality OR nationalities OR worldwide OR international OR cultural OR culture)"
+QUERY_CROWD = f"{CROWD} AND {USERS} AND {ROAD} AND {COUNTRIES}"
 FIELDS = ("id,doi,title,display_name,publication_year,type,language,authorships,primary_location,"
           "abstract_inverted_index,referenced_works,cited_by_count")
 
@@ -116,7 +129,10 @@ def row(work, n):
 EARLIER = {"records_openalex.csv": ("records_consensus.csv", "records_other_sources.csv"),
            "records_chasing.csv": ("records_consensus.csv", "records_other_sources.csv", "records_openalex.csv"),
            "records_supplement.csv": ("records_consensus.csv", "records_other_sources.csv", "records_openalex.csv",
-                                      "records_chasing.csv", "records_wos.csv", "records_scopus.csv")}
+                                      "records_chasing.csv", "records_wos.csv", "records_scopus.csv"),
+           "records_crowdsourcing.csv": ("records_consensus.csv", "records_other_sources.csv", "records_openalex.csv",
+                                         "records_chasing.csv", "records_wos.csv", "records_scopus.csv",
+                                         "records_supplement.csv", "records_ieee.csv", "records_acm.csv")}
 
 
 def known_records(target):
@@ -170,6 +186,15 @@ def supplement():
     write_records(DATA / "records_supplement.csv", works, "A")
 
 
+def crowd():
+    today = datetime.date.today().isoformat()
+    print(f"OpenAlex crowdsourcing search: {QUERY_CROWD}")
+    works = fetch_all(f"title_and_abstract.search:{QUERY_CROWD}")
+    (EXPORTS / f"openalex_crowd_{today}.json").write_text(
+        json.dumps({"query": QUERY_CROWD, "date": today, "results": works}), encoding="utf-8")
+    write_records(DATA / "records_crowdsourcing.csv", works, "G")
+
+
 def included_dois():
     path = DATA / "crossref_metadata.csv"
     return sorted({r["doi"] for r in csv.DictReader(open(path, encoding="utf-8")) if r["doi"]})
@@ -205,4 +230,4 @@ def chase():
 
 
 if __name__ == "__main__":
-    {"search": search, "chase": chase, "supplement": supplement}[sys.argv[1]]()
+    {"search": search, "chase": chase, "supplement": supplement, "crowd": crowd}[sys.argv[1]]()

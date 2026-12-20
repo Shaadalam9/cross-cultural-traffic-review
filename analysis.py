@@ -80,6 +80,11 @@ for region, names in {
         REGION[name] = region
 REGIONS = ["Europe", "North America", "East Asia", "Middle East and North Africa", "South and Southeast Asia",
            "Oceania", "Latin America", "Sub-Saharan Africa", "Central Asia"]
+REGION.update({"Afghanistan": "South and Southeast Asia", "Bhutan": "South and Southeast Asia",
+               "Timor-Leste": "South and Southeast Asia", "Barbados": "Latin America", "Haiti": "Latin America",
+               "Jamaica": "Latin America", "Kiribati": "Oceania", "Papua New Guinea": "Oceania",
+               "Botswana": "Sub-Saharan Africa", "Burkina Faso": "Sub-Saharan Africa", "Seychelles": "Sub-Saharan Africa",
+               "Sudan": "Sub-Saharan Africa", "Syria": "Middle East and North Africa"})
 REGION.update({"Puerto Rico": "Latin America", "Vanuatu": "Oceania", "Gambia": "Sub-Saharan Africa", "Laos": "South and Southeast Asia", "Nicaragua": "Latin America",
                "Palestine": "Middle East and North Africa"})
 
@@ -109,6 +114,7 @@ SEARCHES = [
     ("supplement", "records_supplement.csv", "screening_title_abstract_supplement.csv", "openalex_supplement_*.json"),
     ("ieee", "records_ieee.csv", "screening_title_abstract_ieee.csv", "ieee_search_*.json"),
     ("acm", "records_acm.csv", "screening_title_abstract_acm.csv", "acm_search_*.json"),
+    ("crowd", "records_crowdsourcing.csv", "screening_title_abstract_crowdsourcing.csv", "openalex_crowd_*.json"),
 ]
 
 
@@ -147,7 +153,8 @@ def load():
             if d["n"] in resolutions:
                 res = resolutions[d["n"]]
                 row.update(decision=res["decision"], reason=res["reason"],
-                           needs_full_text_check=res["needs_full_text_check"])
+                           needs_full_text_check=res["needs_full_text_check"],
+                           checked_against=res.get("checked_against", ""))
             ta.append(row)
             final.append(row)
     unresolved = [r["n"] for r in final if r["decision"] == "MAYBE"]
@@ -401,7 +408,18 @@ def counts(identified, ta, final, other):
     unknown = sorted(c for c in countries if c not in REGION)
     if unknown:
         log.warning("Countries without a region (add to REGION): %s", unknown)
+    # The most studied countries, in words for the text
+    def named(c):
+        return f"the {c}" if c in ("USA", "UK", "Netherlands") else c
+    top = [c for c, _ in countries.most_common(7)]
+    ranked_text = {}
+    ranked_text["TopCountriesFirst"] = ", ".join(named(c) for c in top[:3]) + " and " + named(top[3])
+    ranked_text["TopCountriesFirst"] = ranked_text["TopCountriesFirst"][0].upper() + ranked_text["TopCountriesFirst"][1:]
+    ranked_text["TopCountriesNext"] = ", ".join(named(c) for c in top[4:6]) + " and " + named(top[6])
+    ranked_text["NumCountryGreece"] = countries["Greece"]
+    ranked_text["NumCountryFrance"] = countries["France"]
     values = {
+        **ranked_text,
         "NumRecordsConsensus": identified["consensus"][0],
         "NumRecordsOpenAlex": identified["openalex"][0],
         "NumRecordsChasing": identified["chasing"][0],
@@ -410,6 +428,7 @@ def counts(identified, ta, final, other):
         "NumRecordsSupplement": identified["supplement"][0],
         "NumRecordsIeee": identified["ieee"][0],
         "NumRecordsAcm": identified["acm"][0],
+        "NumRecordsCrowd": identified["crowd"][0],
         "NumRecordsIdentified": sum(v[0] for v in identified.values()) + len(other),
         "NumDuplicatesRemoved": sum(v[0] - v[1] for v in identified.values()),
         "NumOtherSources": len(other),
@@ -423,10 +442,12 @@ def counts(identified, ta, final, other):
         "NumExcludedOther": len(excluded) - excl_reason.get("duplicate/supplement", 0),
         "NumIncluded": len(included),
         "NumIncNeedFullText": sum(d["needs_full_text_check"] == "yes" for d in included),
+        "NumNotRetrieved": excl_reason.get("full text not retrieved", 0),
         "NumIncSince": sum(int(d["year"]) >= 2019 for d in included),
         "NumIncFromChasing": sum(d["search"] == "chasing" for d in included),
         "NumIncFromOpenAlex": sum(d["search"] == "openalex" for d in included),
         "NumIncFromSupplement": sum(d["search"] == "supplement" for d in included),
+        "NumIncFromCrowd": sum(d["search"] == "crowd" for d in included),
         "YearFirst": min(int(d["year"]) for d in included),
         "YearLast": max(int(d["year"]) for d in included),
         "NumIncKnownCountries": len(ncountries),
@@ -453,9 +474,22 @@ def counts(identified, ta, final, other):
     values["NumPrimarySimilar"] = sum(d["direction"] == "mostly similar" for d in primary)
     values["NumPrimaryNotReported"] = sum(d["direction"] not in ("differences", "mixed", "mostly similar")
                                           for d in primary)
-    values["NumIncNoAbstract"] = sum(not d.get("abstract", "").strip() for d in included)
+    # A source counts as judged on its title alone if the index had no abstract and it was not checked later
+    # against an abstract or the full text found elsewhere (column checked_against of screening_resolutions.csv)
+    def has_text(d):
+        return bool(d.get("abstract", "").strip() or d.get("checked_against", "").strip())
+    values["NumIncNoAbstract"] = sum(not has_text(d) for d in included)
+    values["NumIncCheckedFullText"] = sum(d.get("checked_against") == "full text" for d in included)
+    values["NumIncCheckedAbstract"] = sum(d.get("checked_against") == "abstract" for d in included)
+    checked = [d for d in included + excluded if d.get("checked_against", "").strip()]
+    values["NumCheckedLater"] = len(checked)
+    values["NumCheckedLaterExcluded"] = sum(d["decision"] == "EXCLUDE" for d in checked)
+    log.info("Sources checked later against the full text or an abstract found elsewhere: %d, of which excluded %s",
+             len(checked), sorted(d["n"] for d in checked if d["decision"] == "EXCLUDE"))
+    log.info("Included sources whose full text is still to be checked (record IDs): %s",
+             sorted(d["n"] for d in included if d["needs_full_text_check"] == "yes"))
     # The same counts without the sources judged on their title alone, to show how much these depend on them
-    with_abs = [d for d in primary if d.get("abstract", "").strip()]
+    with_abs = [d for d in primary if has_text(d)]
     values["NumPrimaryWithAbstract"] = len(with_abs)
     values["NumPrimaryWithAbstractDifferences"] = sum(d["direction"] == "differences" for d in with_abs)
     values["NumPrimaryWithAbstractMixed"] = sum(d["direction"] == "mixed" for d in with_abs)
@@ -464,11 +498,11 @@ def counts(identified, ta, final, other):
     values["NumPrimaryWithAbstractCompared"] = sum(d["direction"] in ("differences", "mixed", "mostly similar")
                                                    for d in with_abs)
     values["NumPrimaryTitleOnlyCompared"] = sum(d["direction"] in ("differences", "mixed", "mostly similar")
-                                                for d in primary if not d.get("abstract", "").strip())
-    no_abs = [d for d in included if not d.get("abstract", "").strip()]
+                                                for d in primary if not has_text(d))
+    no_abs = [d for d in included if not has_text(d)]
     values["NumNoAbstractMethodNotStated"] = sum(not d["method"].strip() for d in no_abs)
     values["NumNationalityWithAbstract"] = sum("nationality" in split(d["culture_construct"]) for d in included
-                                               if d.get("abstract", "").strip())
+                                               if has_text(d))
     values["NumIncWithAbstract"] = len(included) - len(no_abs)
     # Study sets behind the two AV claims; their directions are counted and the sources are logged
     def multi_country(d):
@@ -493,6 +527,17 @@ def counts(identified, ta, final, other):
                                               for d in group)
         values[f"Num{name}Reported"] = values[f"Num{name}Studies"] - values[f"Num{name}NotReported"]
         log.info("%s studies comparing countries (record IDs): %s", name, sorted(d["n"] for d in group))
+    # Sources that recruited participants by crowdsourcing or used crowd-collected video or images (YouTube, Mapillary)
+    crowd = [d for d in included
+             if re.search(r"crowd-?sourc|crowdflower|mechanical turk|mturk|prolific|\bappen\b|figure eight|"
+                          r"youtube|street view|mapillary",
+                          " ".join(d.get(k, "") for k in ("title", "key_finding", "evidence_note", "outcome")), re.I)]
+    values["NumCrowdsourced"] = len(crowd)
+    values["NumCrowdsourcedVideo"] = sum(d["method"] == "observation/video" for d in crowd)
+    values["NumCrowdsourcedParticipants"] = len(crowd) - values["NumCrowdsourcedVideo"]
+    log.info("Crowdsourced sources (record IDs): %s; with participants recruited online %d, "
+             "with crowd-collected video or images %d", sorted(d["n"] for d in crowd),
+             values["NumCrowdsourcedParticipants"], values["NumCrowdsourcedVideo"])
     for m in METHODS:
         values[macro_name("NumMethod", m)] = sum(d["method"] == m for d in included)
     for u in ROAD_USERS:
@@ -693,8 +738,9 @@ def table_included(included):
                 "\\begin{longtable}{@{}>{\\raggedright\\arraybackslash}p{0.27\\textwidth}"
                 ">{\\raggedright\\arraybackslash}p{0.11\\textwidth}>{\\raggedright\\arraybackslash}p{0.09\\textwidth}"
                 ">{\\raggedright\\arraybackslash}p{0.09\\textwidth}>{\\raggedright\\arraybackslash}p{0.33\\textwidth}@{}}\n"
-                "\\caption{Included sources, ordered by year. Each source links to its DOI or web address. "
-                "$^{\\dagger}$Full text still to be checked.}"
+                "\\caption{Included sources, ordered by year. Each source links to its DOI or web address."
+                + (" $^{\\dagger}$Full text still to be checked." if any(d["needs_full_text_check"] == "yes"
+                                                                    for d in included) else "") + "}"
                 "\\label{tab:included}\\\\\n\\toprule\nSource & Countries & Road users & Method & Main finding \\\\\n"
                 "\\midrule\n\\endfirsthead\n\\toprule\nSource & Countries & Road users & Method & Main finding \\\\\n"
                 "\\midrule\n\\endhead\n\\bottomrule\n\\endfoot\n" + "\n".join(rows) + "\n\\end{longtable}\n")

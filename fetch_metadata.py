@@ -42,7 +42,8 @@ SETS = [("records_consensus.csv", "screening_title_abstract.csv"),
         ("records_wos.csv", "screening_title_abstract_wos.csv"),
         ("records_supplement.csv", "screening_title_abstract_supplement.csv"),
         ("records_ieee.csv", "screening_title_abstract_ieee.csv"),
-        ("records_acm.csv", "screening_title_abstract_acm.csv")]
+        ("records_acm.csv", "screening_title_abstract_acm.csv"),
+        ("records_crowdsourcing.csv", "screening_title_abstract_crowdsourcing.csv")]
 
 
 def included_sources():

@@ -1,10 +1,7 @@
 paper/
+data/
 fulltext/
 fulltext_check_list.docx
 __pycache__/
 .venv/
 .DS_Store
-data/search_exports/wos_*.txt
-data/search_exports/scopus_export_*.csv
-data/search_exports/ieee_export*.csv
-data/search_exports/acm_export*.bib
